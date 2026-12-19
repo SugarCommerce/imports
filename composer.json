@@ -1,6 +1,6 @@
 {
   "name": "sugarcommerce/importers",
-  "description": "CSV import screens for WordPress plugins, declared as fields: column matching, typed and checked values, a dry run, and batches that stop before the server does.",
+  "description": "CSV import screens for WordPress plugins, with a dry run.",
   "homepage": "https://github.com/SugarCommerce/importers",
   "type": "library",
   "license": "GPL-2.0-or-later",
