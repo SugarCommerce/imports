@@ -1,4 +1,4 @@
-# SugarCommerce Imports
+# Imports
 
 A CSV import screen: column matching, typed and checked values, a dry run
 and batching, from a description of the fields.
