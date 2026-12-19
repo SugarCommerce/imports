@@ -2,14 +2,14 @@
 /**
  * The Steps
  *
- * @package SugarCommerce\Importers
+ * @package SugarCommerce\Imports
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers\Traits\Screen;
+namespace SugarCommerce\Imports\Traits\Screen;
 
-use SugarCommerce\Importers\Operation;
+use SugarCommerce\Imports\Operation;
 use SugarCommerce\StatusBadge\StatusBadge;
 
 /**
@@ -36,24 +36,24 @@ trait Steps {
 	 * @since 1.0.0
 	 */
 	private function choose( Operation $operation, string $id ): void {
-		echo '<section class="importers__section" data-step="choose"><div class="importers__card">';
+		echo '<section class="imports__section" data-step="choose"><div class="imports__card">';
 
 		printf(
-			'<div class="importers__card-header"><h3 class="importers__card-title">%s</h3><p class="importers__card-description">%s</p></div>',
+			'<div class="imports__card-header"><h3 class="imports__card-title">%s</h3><p class="imports__card-description">%s</p></div>',
 			esc_html__( 'Upload Your File', 'sugarcommerce' ),
 			esc_html__( 'A spreadsheet saved as CSV, with the column names in the first row.', 'sugarcommerce' )
 		);
 
 		printf(
-			'<div class="importers__drop" data-region="drop">' .
-			'<input type="file" class="importers__file" id="%1$s-file" accept=".csv,text/csv" data-input="file" aria-describedby="%1$s-hint">' .
-			'<label class="importers__drop-label" for="%1$s-file">' .
-			'<span class="importers__drop-icon">%2$s</span>' .
-			'<span class="importers__drop-title">%3$s</span>' .
-			'<span class="importers__drop-or">%4$s</span>' .
-			'<span class="importers__drop-button">%5$s</span>' .
+			'<div class="imports__drop" data-region="drop">' .
+			'<input type="file" class="imports__file" id="%1$s-file" accept=".csv,text/csv" data-input="file" aria-describedby="%1$s-hint">' .
+			'<label class="imports__drop-label" for="%1$s-file">' .
+			'<span class="imports__drop-icon">%2$s</span>' .
+			'<span class="imports__drop-title">%3$s</span>' .
+			'<span class="imports__drop-or">%4$s</span>' .
+			'<span class="imports__drop-button">%5$s</span>' .
 			'</label>' .
-			'<p class="importers__drop-hint" id="%1$s-hint">%6$s</p>' .
+			'<p class="imports__drop-hint" id="%1$s-hint">%6$s</p>' .
 			'</div>',
 			esc_attr( $id ),
 			self::ui_icon( 'upload', 24 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup from ui_icon(), escaped there.
@@ -70,10 +70,10 @@ trait Steps {
 		);
 
 		printf(
-			'<div class="importers__file-bar" data-region="chosen" role="status" hidden>' .
-			'<span class="importers__file-icon">%1$s</span>' .
-			'<span class="importers__file-text"><span class="importers__file-name" data-region="file-name"></span><span class="importers__file-meta" data-region="file-size"></span></span>' .
-			'<button type="button" class="importers__icon-button" data-action="clear" aria-label="%2$s">%3$s</button>' .
+			'<div class="imports__file-bar" data-region="chosen" role="status" hidden>' .
+			'<span class="imports__file-icon">%1$s</span>' .
+			'<span class="imports__file-text"><span class="imports__file-name" data-region="file-name"></span><span class="imports__file-meta" data-region="file-size"></span></span>' .
+			'<button type="button" class="imports__icon-button" data-action="clear" aria-label="%2$s">%3$s</button>' .
 			'</div>',
 			self::ui_icon( 'file' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup from ui_icon(), escaped there.
 			esc_attr__( 'Remove This File', 'sugarcommerce' ),
@@ -81,7 +81,7 @@ trait Steps {
 		);
 
 		printf(
-			'<div class="importers__actions"><button type="button" class="button button-primary" data-action="upload"%s>%s</button></div>',
+			'<div class="imports__actions"><button type="button" class="button button-primary" data-action="upload"%s>%s</button></div>',
 			$operation->is_runnable() ? '' : ' disabled',
 			esc_html__( 'Upload and Continue', 'sugarcommerce' )
 		);
@@ -108,21 +108,21 @@ trait Steps {
 	private function columns( Operation $operation ): void {
 		$badges = new StatusBadge();
 
-		echo '<div class="importers__card importers__columns">';
+		echo '<div class="imports__card imports__columns">';
 
 		printf(
-			'<div class="importers__card-header importers__card-header--split"><div><h3 class="importers__card-title">%s</h3><p class="importers__card-description">%s</p></div><button type="button" class="button importers__sample" data-action="sample">%s%s</button></div>',
+			'<div class="imports__card-header imports__card-header--split"><div><h3 class="imports__card-title">%s</h3><p class="imports__card-description">%s</p></div><button type="button" class="button imports__sample" data-action="sample">%s%s</button></div>',
 			esc_html__( 'What Your File Needs', 'sugarcommerce' ),
 			esc_html__( 'Columns can be in any order and named however you like: you match them up after uploading.', 'sugarcommerce' ),
 			self::ui_icon( 'download', 16 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup from ui_icon(), escaped there.
 			esc_html__( 'Download Sample File', 'sugarcommerce' )
 		);
 
-		echo '<table class="importers__table"><thead><tr>';
+		echo '<table class="imports__table"><thead><tr>';
 
 		printf( '<th scope="col">%s</th>', esc_html__( 'Column', 'sugarcommerce' ) );
 		printf( '<th scope="col">%s</th>', esc_html__( 'What Goes In It', 'sugarcommerce' ) );
-		printf( '<th scope="col" class="importers__needed">%s</th>', esc_html__( 'Needed', 'sugarcommerce' ) );
+		printf( '<th scope="col" class="imports__needed">%s</th>', esc_html__( 'Needed', 'sugarcommerce' ) );
 
 		echo '</tr></thead><tbody>';
 
@@ -135,7 +135,7 @@ trait Steps {
 			);
 			$example  = '' !== (string) ( $field['example'] ?? '' )
 				? sprintf(
-					'<span class="importers__example">%s</span>',
+					'<span class="imports__example">%s</span>',
 					esc_html(
 						sprintf(
 							/* translators: %s: an example value for the column. */
@@ -147,7 +147,7 @@ trait Steps {
 				: '';
 
 			printf(
-				'<tr data-field="%1$s" data-label="%2$s" data-holds="%3$s"%4$s><th scope="row"><span class="importers__label">%2$s</span><code>%5$s</code></th><td><span class="importers__holds">%3$s</span>%6$s</td><td class="importers__needed">%7$s</td></tr>',
+				'<tr data-field="%1$s" data-label="%2$s" data-holds="%3$s"%4$s><th scope="row"><span class="imports__label">%2$s</span><code>%5$s</code></th><td><span class="imports__holds">%3$s</span>%6$s</td><td class="imports__needed">%7$s</td></tr>',
 				esc_attr( (string) $key ),
 				esc_html( (string) $field['label'] ),
 				esc_html( self::describe( $field ) ),
@@ -174,11 +174,11 @@ trait Steps {
 	 */
 	private function mapping( string $id ): void {
 		printf(
-			'<section class="importers__section" data-step="map" hidden><div class="importers__card">' .
-			'<div class="importers__card-header"><h3 class="importers__card-title" id="%1$s-map-title" tabindex="-1">%2$s</h3><p class="importers__card-description" data-region="matched"></p></div>' .
-			'<div class="importers__file-bar"><span class="importers__file-icon">%3$s</span><span class="importers__file-text"><span class="importers__file-name" data-region="uploaded-name"></span><span class="importers__file-meta" data-region="uploaded-rows"></span></span><button type="button" class="button-link importers__link" data-action="restart">%4$s</button></div>' .
-			'<div class="importers__map" data-region="mapping" role="group" aria-labelledby="%1$s-map-title"></div>' .
-			'<div class="importers__actions"><button type="button" class="button button-primary" data-action="check">%5$s</button><p class="importers__actions-note">%6$s</p></div>' .
+			'<section class="imports__section" data-step="map" hidden><div class="imports__card">' .
+			'<div class="imports__card-header"><h3 class="imports__card-title" id="%1$s-map-title" tabindex="-1">%2$s</h3><p class="imports__card-description" data-region="matched"></p></div>' .
+			'<div class="imports__file-bar"><span class="imports__file-icon">%3$s</span><span class="imports__file-text"><span class="imports__file-name" data-region="uploaded-name"></span><span class="imports__file-meta" data-region="uploaded-rows"></span></span><button type="button" class="button-link imports__link" data-action="restart">%4$s</button></div>' .
+			'<div class="imports__map" data-region="mapping" role="group" aria-labelledby="%1$s-map-title"></div>' .
+			'<div class="imports__actions"><button type="button" class="button button-primary" data-action="check">%5$s</button><p class="imports__actions-note">%6$s</p></div>' .
 			'</div></section>',
 			esc_attr( $id ),
 			esc_html__( 'Match Columns', 'sugarcommerce' ),
@@ -199,13 +199,13 @@ trait Steps {
 	 */
 	private function report( string $id ): void {
 		printf(
-			'<section class="importers__section" data-step="report" hidden><div class="importers__card importers__report">' .
-			'<div class="importers__mark" data-region="mark" hidden></div>' .
-			'<div class="importers__card-header"><h3 class="importers__card-title" id="%1$s-report-title" data-region="title" tabindex="-1"></h3><p class="importers__card-description" data-region="lede"></p></div>' .
-			'<div class="importers__progress" data-region="progress"><div class="importers__bar" role="progressbar" aria-labelledby="%1$s-report-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-region="bar"><span class="importers__bar-fill"></span></div><p class="importers__progress-count" data-region="count"></p></div>' .
+			'<section class="imports__section" data-step="report" hidden><div class="imports__card imports__report">' .
+			'<div class="imports__mark" data-region="mark" hidden></div>' .
+			'<div class="imports__card-header"><h3 class="imports__card-title" id="%1$s-report-title" data-region="title" tabindex="-1"></h3><p class="imports__card-description" data-region="lede"></p></div>' .
+			'<div class="imports__progress" data-region="progress"><div class="imports__bar" role="progressbar" aria-labelledby="%1$s-report-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-region="bar"><span class="imports__bar-fill"></span></div><p class="imports__progress-count" data-region="count"></p></div>' .
 			'<div data-region="summary"></div>' .
 			'<div data-region="errors"></div>' .
-			'<div class="importers__actions" data-region="report-actions" hidden>' .
+			'<div class="imports__actions" data-region="report-actions" hidden>' .
 			'<button type="button" class="button button-primary" data-action="import">%2$s</button>' .
 			'<button type="button" class="button" data-action="back">%3$s</button>' .
 			'<button type="button" class="button" data-action="restart">%4$s</button>' .

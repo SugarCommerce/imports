@@ -2,20 +2,20 @@
 /**
  * Screen, operation and endpoint tests.
  *
- * @package SugarCommerce\Importers
+ * @package SugarCommerce\Imports
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers\Tests;
+namespace SugarCommerce\Imports\Tests;
 
-use SugarCommerce\Importers\Importer;
-use SugarCommerce\Importers\Importers;
-use SugarCommerce\Importers\Progress;
-use SugarCommerce\Importers\Rest\Controller;
-use SugarCommerce\Importers\Screen;
+use SugarCommerce\Imports\Importer;
+use SugarCommerce\Imports\Importers;
+use SugarCommerce\Imports\Progress;
+use SugarCommerce\Imports\Rest\Controller;
+use SugarCommerce\Imports\Screen;
 use SugarCommerce\StatusBadge\StatusBadge;
-use SugarCommerce\Importers\Utils\Runtime;
+use SugarCommerce\Imports\Utils\Runtime;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use WP_Error;
@@ -201,7 +201,7 @@ final class ImporterTest extends TestCase {
 	 * rows through its own callback.
 	 */
 	public function test_the_rest_namespace_is_derived_from_the_namespace(): void {
-		$this->assertSame( 'sugarcommerce-importers/v1', Runtime::rest_namespace() );
+		$this->assertSame( 'sugarcommerce-imports/v1', Runtime::rest_namespace() );
 
 		Controller::register();
 
@@ -212,9 +212,9 @@ final class ImporterTest extends TestCase {
 		// And that it is actually derived rather than being that string.
 		// Unprefixed the two are identical, so asserting the value proves
 		// nothing — this asks the rule what a prefixed build would produce.
-		$this->assertSame( 'sugarcommerce-importers', Runtime::prefix_for( 'SugarCommerce\\Importers\\Utils' ) );
-		$this->assertSame( 'myplugin-sugarcommerce-importers', Runtime::prefix_for( 'MyPlugin\\SugarCommerce\\Importers\\Utils' ) );
-		$this->assertSame( 'edd-fraud-filter-sugarcommerce-importers', Runtime::prefix_for( 'EDD_Fraud_Filter\\SugarCommerce\\Importers\\Utils' ) );
+		$this->assertSame( 'sugarcommerce-imports', Runtime::prefix_for( 'SugarCommerce\\Imports\\Utils' ) );
+		$this->assertSame( 'myplugin-sugarcommerce-imports', Runtime::prefix_for( 'MyPlugin\\SugarCommerce\\Imports\\Utils' ) );
+		$this->assertSame( 'edd-fraud-filter-sugarcommerce-imports', Runtime::prefix_for( 'EDD_Fraud_Filter\\SugarCommerce\\Imports\\Utils' ) );
 	}
 
 	/**
@@ -222,16 +222,16 @@ final class ImporterTest extends TestCase {
 	 * "SugarCommerce", and its build is still its own.
 	 */
 	public function test_a_family_plugin_build_is_not_taken_for_the_library(): void {
-		$playground = Runtime::prefix_for( 'SugarCommerce\\Playground\\Vendor\\SugarCommerce\\Importers\\Utils' );
+		$playground = Runtime::prefix_for( 'SugarCommerce\\Playground\\Vendor\\SugarCommerce\\Imports\\Utils' );
 
-		$this->assertSame( 'sugarcommerce-playground-vendor-sugarcommerce-importers', $playground );
+		$this->assertSame( 'sugarcommerce-playground-vendor-sugarcommerce-imports', $playground );
 		$this->assertNotSame(
 			$playground,
-			Runtime::prefix_for( 'SugarCommerce\\Kitchen\\Vendor\\SugarCommerce\\Importers\\Utils' ),
+			Runtime::prefix_for( 'SugarCommerce\\Kitchen\\Vendor\\SugarCommerce\\Imports\\Utils' ),
 			'Two plugins of the family share a name.'
 		);
-		$this->assertSame( 'sugarcart-sugarcommerce-importers', Runtime::prefix_for( 'SugarCart\\Vendor\\SugarCommerce\\Importers\\Utils' ), 'A plugin outside the family keeps its name.' );
-		$this->assertSame( 'sugarcommerce-importers', Runtime::prefix_for( '\\SugarCommerce\\Importers\\Utils\\' ) );
+		$this->assertSame( 'sugarcart-sugarcommerce-imports', Runtime::prefix_for( 'SugarCart\\Vendor\\SugarCommerce\\Imports\\Utils' ), 'A plugin outside the family keeps its name.' );
+		$this->assertSame( 'sugarcommerce-imports', Runtime::prefix_for( '\\SugarCommerce\\Imports\\Utils\\' ) );
 	}
 
 	/**
@@ -387,12 +387,12 @@ final class ImporterTest extends TestCase {
 	 * Tabs appear when there is more than one group, and not before.
 	 */
 	public function test_tabs_appear_only_when_there_is_more_than_one(): void {
-		$this->assertStringNotContainsString( 'importers__tabs', $this->render( $this->importer() ) );
+		$this->assertStringNotContainsString( 'imports__tabs', $this->render( $this->importer() ) );
 
 		Importers::unregister( 'myplugin' );
 
 		// One tab is not a choice, so it is not a row of one pill.
-		$this->assertStringNotContainsString( 'importers__tabs', $this->render( $this->importer( [ 'tabs' => [ 'catalogue' => 'Catalogue' ] ] ) ) );
+		$this->assertStringNotContainsString( 'imports__tabs', $this->render( $this->importer( [ 'tabs' => [ 'catalogue' => 'Catalogue' ] ] ) ) );
 
 		Importers::unregister( 'myplugin' );
 
@@ -407,8 +407,8 @@ final class ImporterTest extends TestCase {
 
 		$html = $this->render( $importer );
 
-		$this->assertStringContainsString( '<nav class="importers__tabs"', $html );
-		$this->assertSame( 2, preg_match_all( '#<a [^>]*class="importers__tab[ "]#', $html ) );
+		$this->assertStringContainsString( '<nav class="imports__tabs"', $html );
+		$this->assertSame( 2, preg_match_all( '#<a [^>]*class="imports__tab[ "]#', $html ) );
 		$this->assertSame( 1, substr_count( $html, 'aria-current="page"' ) );
 
 		// One tab at a time, so the other's operation is not on the page.
@@ -600,8 +600,8 @@ final class ImporterTest extends TestCase {
 		$handle = Runtime::handle();
 
 		$this->assertStringStartsWith( 'https://example.test/wp-content/', $GLOBALS['ri_enqueued'][ $handle ]['style'] );
-		$this->assertStringEndsWith( '/importers/assets/css/importers.css', $GLOBALS['ri_enqueued'][ $handle ]['style'] );
-		$this->assertStringEndsWith( '/importers/assets/build/importers.js', $GLOBALS['ri_enqueued'][ $handle ]['script'] );
+		$this->assertStringEndsWith( '/imports/assets/css/imports.css', $GLOBALS['ri_enqueued'][ $handle ]['style'] );
+		$this->assertStringEndsWith( '/imports/assets/build/imports.js', $GLOBALS['ri_enqueued'][ $handle ]['script'] );
 		$this->assertSame( [ 'wp-api-fetch', 'wp-dom-ready', 'wp-i18n' ], $GLOBALS['ri_enqueued'][ $handle ]['deps'] );
 		$this->assertTrue( $GLOBALS['ri_enqueued'][ $handle ]['in_footer'] );
 		$this->assertSame( [ StatusBadge::handle() ], $GLOBALS['ri_enqueued'][ $handle ]['style_deps'] );

@@ -50,7 +50,7 @@ export const all = ( selector, root = document ) =>
  * @return {Node} The icon, or an empty text node.
  */
 export function icon( name, doc = document ) {
-	const template = doc.querySelector( 'template.importers__icons' );
+	const template = doc.querySelector( 'template.imports__icons' );
 	const found =
 		template &&
 		template.content.querySelector( '[data-icon="' + name + '"]' );

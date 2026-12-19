@@ -12,7 +12,7 @@ import {
 	refusal,
 } from '../../assets/js/lib/rest';
 
-const REST = 'https://example.test/wp-json/sugarcommerce-importers/v1/';
+const REST = 'https://example.test/wp-json/sugarcommerce-imports/v1/';
 
 const SERVER =
 	'Something went wrong on the server. Try again, and if it keeps happening, ask whoever looks after your site.';
@@ -122,7 +122,7 @@ describe( 'a request', () => {
 	test( 'a refusal comes back readable', async () => {
 		const error = await ask( () =>
 			Promise.reject( {
-				code: 'importers_bad_file',
+				code: 'imports_bad_file',
 				message: 'That file is empty.',
 				data: { status: 400 },
 			} )

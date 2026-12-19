@@ -2,7 +2,7 @@
 /**
  * Upload
  *
- * @package     SugarCommerce\Importers
+ * @package     SugarCommerce\Imports
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,9 +10,9 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers\Csv;
+namespace SugarCommerce\Imports\Csv;
 
-use SugarCommerce\Importers\Utils\Runtime;
+use SugarCommerce\Imports\Utils\Runtime;
 use SugarCommerce\Storage\Folders\Folder;
 use SugarCommerce\Storage\Folders\Folders;
 use SugarCommerce\Text\CsvReader;
@@ -282,7 +282,7 @@ final class Upload {
 	/**
 	 * Put the folder where the plugin keeps its private files.
 	 *
-	 * Without this it is `uploads/{prefix}_sugarcommerce_importers/`, a
+	 * Without this it is `uploads/{prefix}_sugarcommerce_imports/`, a
 	 * folder of its own named for the build. A plugin that keeps its
 	 * private folders under one guarded root says where, and which
 	 * registered folder covers it:

@@ -1,7 +1,7 @@
 {
-  "name": "sugarcommerce/importers",
+  "name": "sugarcommerce/imports",
   "description": "CSV import screens for WordPress plugins, with a dry run.",
-  "homepage": "https://github.com/SugarCommerce/importers",
+  "homepage": "https://github.com/SugarCommerce/imports",
   "type": "library",
   "license": "GPL-2.0-or-later",
   "authors": [
@@ -113,12 +113,12 @@
   ],
   "autoload": {
     "psr-4": {
-      "SugarCommerce\\Importers\\": "src/"
+      "SugarCommerce\\Imports\\": "src/"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "SugarCommerce\\Importers\\Tests\\": "tests/"
+      "SugarCommerce\\Imports\\Tests\\": "tests/"
     },
     "exclude-from-classmap": [
       "/tests/bootstrap.php",
@@ -143,8 +143,8 @@
   "minimum-stability": "dev",
   "prefer-stable": true,
   "support": {
-    "issues": "https://github.com/SugarCommerce/importers/issues",
-    "source": "https://github.com/SugarCommerce/importers"
+    "issues": "https://github.com/SugarCommerce/imports/issues",
+    "source": "https://github.com/SugarCommerce/imports"
   },
   "keywords": [
     "wordpress",

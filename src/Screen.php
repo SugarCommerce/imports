@@ -2,7 +2,7 @@
 /**
  * Screen
  *
- * @package     SugarCommerce\Importers
+ * @package     SugarCommerce\Imports
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,11 +10,11 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers;
+namespace SugarCommerce\Imports;
 
-use SugarCommerce\Importers\Traits\Screen\Glyphs;
-use SugarCommerce\Importers\Traits\Screen\Steps;
-use SugarCommerce\Importers\Utils\Runtime;
+use SugarCommerce\Imports\Traits\Screen\Glyphs;
+use SugarCommerce\Imports\Traits\Screen\Steps;
+use SugarCommerce\Imports\Utils\Runtime;
 
 /**
  * The import screen, drawn.
@@ -100,12 +100,12 @@ final class Screen {
 
 		$tab = $this->importer->current_tab();
 
-		echo '<div class="wrap importers">';
+		echo '<div class="wrap imports">';
 
 		printf( '<h1>%s</h1>', esc_html( (string) $this->importer->get( 'page_title' ) ) );
 
 		if ( '' !== (string) $this->importer->get( 'description', '' ) ) {
-			printf( '<p class="importers__intro">%s</p>', esc_html( (string) $this->importer->get( 'description' ) ) );
+			printf( '<p class="imports__intro">%s</p>', esc_html( (string) $this->importer->get( 'description' ) ) );
 		}
 
 		// Core moves notices to just after this, so they sit under the
@@ -118,7 +118,7 @@ final class Screen {
 
 		if ( [] === $operations ) {
 			printf(
-				'<div class="importers__card importers__empty"><p>%s</p></div>',
+				'<div class="imports__card imports__empty"><p>%s</p></div>',
 				esc_html__( 'There is nothing to import here yet.', 'sugarcommerce' )
 			);
 		}
@@ -147,11 +147,11 @@ final class Screen {
 			return;
 		}
 
-		echo '<nav class="importers__tabs" aria-label="' . esc_attr__( 'Import sections', 'sugarcommerce' ) . '">';
+		echo '<nav class="imports__tabs" aria-label="' . esc_attr__( 'Import sections', 'sugarcommerce' ) . '">';
 
 		foreach ( $tabs as $key => $tab ) {
 			printf(
-				'<a href="%s" class="importers__tab%s"%s>%s<span class="importers__tab-label">%s</span></a>',
+				'<a href="%s" class="imports__tab%s"%s>%s<span class="imports__tab-label">%s</span></a>',
 				esc_url( $this->importer->url( (string) $key ) ),
 				$key === $current ? ' is-current' : '',
 				$key === $current ? ' aria-current="page"' : '',
@@ -175,7 +175,7 @@ final class Screen {
 		$id = sprintf( '%s-%s', $this->importer->id(), $operation->key() );
 
 		printf(
-			'<div class="importers__operation" id="%s" data-importer="%s" data-operation="%s" data-rest="%s" data-nonce="%s" data-max-size="%d">',
+			'<div class="imports__operation" id="%s" data-importer="%s" data-operation="%s" data-rest="%s" data-nonce="%s" data-max-size="%d">',
 			esc_attr( $id ),
 			esc_attr( $this->importer->id() ),
 			esc_attr( $operation->key() ),
@@ -188,7 +188,7 @@ final class Screen {
 
 		if ( ! $operation->is_runnable() ) {
 			printf(
-				'<div class="importers__alert">%s<p>%s</p></div>',
+				'<div class="imports__alert">%s<p>%s</p></div>',
 				self::ui_icon( 'warning' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup from ui_icon(), escaped there.
 				esc_html__( 'This importer has no process callback, so there is nothing for it to do with a row. That is a mistake in the plugin rather than in your file.', 'sugarcommerce' )
 			);
@@ -218,18 +218,18 @@ final class Screen {
 	private function head( Operation $operation, string $id ): void {
 		$icon = (string) $operation->get( 'icon', '' );
 
-		echo '<div class="importers__card importers__head"><div class="importers__head-row">';
+		echo '<div class="imports__card imports__head"><div class="imports__head-row">';
 
 		printf(
-			'<span class="importers__head-icon">%s</span>',
+			'<span class="imports__head-icon">%s</span>',
 			self::icon( '' !== $icon ? $icon : self::default_icon() ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup from icon(), escaped there.
 		);
 
 		printf(
-			'<div class="importers__head-text"><h2 class="importers__title">%s</h2>%s</div>',
+			'<div class="imports__head-text"><h2 class="imports__title">%s</h2>%s</div>',
 			esc_html( (string) $operation->get( 'title' ) ),
 			'' !== (string) $operation->get( 'description', '' )
-				? sprintf( '<p class="importers__description">%s</p>', esc_html( (string) $operation->get( 'description' ) ) )
+				? sprintf( '<p class="imports__description">%s</p>', esc_html( (string) $operation->get( 'description' ) ) )
 				: ''
 		);
 
@@ -264,22 +264,22 @@ final class Screen {
 		// The format is escaped before the spans go in, so a translation
 		// cannot add markup and the spans are the only markup there is.
 		printf(
-			'<p class="importers__count" id="%s-steps">%s</p>',
+			'<p class="imports__count" id="%s-steps">%s</p>',
 			esc_attr( $id ),
 			sprintf(
 				/* translators: 1: the step's number, 2: how many steps there are, 3: the step's name. */
 				esc_html__( 'Step %1$s of %2$s: %3$s', 'sugarcommerce' ),
-				'<span class="importers__count-number" data-region="step-number">1</span>',
+				'<span class="imports__count-number" data-region="step-number">1</span>',
 				(int) count( self::STEPS ),
-				'<span class="importers__count-name" data-region="step-name">' . esc_html( $names['choose'] ) . '</span>'
+				'<span class="imports__count-name" data-region="step-name">' . esc_html( $names['choose'] ) . '</span>'
 			) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped as it is built.
 		);
 
-		printf( '<ol class="importers__steps" aria-labelledby="%s-steps">', esc_attr( $id ) );
+		printf( '<ol class="imports__steps" aria-labelledby="%s-steps">', esc_attr( $id ) );
 
 		foreach ( self::STEPS as $index => $step ) {
 			printf(
-				'<li class="importers__step%s" data-marker="%s"%s><span class="importers__step-bar" aria-hidden="true"></span><span class="importers__step-label"><span class="importers__step-tick" aria-hidden="true">%s</span>%s</span></li>',
+				'<li class="imports__step%s" data-marker="%s"%s><span class="imports__step-bar" aria-hidden="true"></span><span class="imports__step-label"><span class="imports__step-tick" aria-hidden="true">%s</span>%s</span></li>',
 				0 === $index ? ' is-current' : '',
 				esc_attr( $step ),
 				0 === $index ? ' aria-current="step"' : '',

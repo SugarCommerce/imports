@@ -28,9 +28,9 @@ const SHOWN = 60;
  *                    required, and a copy of its badge.
  */
 export function columns( box ) {
-	return all( '.importers__columns tbody tr[data-field]', box ).map(
+	return all( '.imports__columns tbody tr[data-field]', box ).map(
 		( row ) => {
-			const needed = row.querySelector( '.importers__needed' );
+			const needed = row.querySelector( '.imports__needed' );
 			const badge = needed && needed.firstElementChild;
 
 			return {
@@ -161,14 +161,14 @@ export function drawMapping( view, file, preview ) {
 
 	wanted.forEach( ( column ) => {
 		const id = 'map-' + view.box.id + '-' + column.key;
-		const row = make( 'div', 'importers__map-row' );
-		const about = make( 'div', 'importers__map-about' );
-		const title = make( 'div', 'importers__map-title' );
-		const control = make( 'div', 'importers__map-control' );
-		const label = make( 'label', 'importers__map-label', column.label );
+		const row = make( 'div', 'imports__map-row' );
+		const about = make( 'div', 'imports__map-about' );
+		const title = make( 'div', 'imports__map-title' );
+		const control = make( 'div', 'imports__map-control' );
+		const label = make( 'label', 'imports__map-label', column.label );
 		const select = document.createElement( 'select' );
-		const holds = make( 'p', 'importers__map-holds', column.holds );
-		const value = make( 'p', 'importers__map-value' );
+		const holds = make( 'p', 'imports__map-holds', column.holds );
+		const value = make( 'p', 'imports__map-value' );
 		const found = match( column, file.headers );
 
 		label.htmlFor = id;
@@ -229,9 +229,7 @@ export function drawMapping( view, file, preview ) {
 
 			// The last column it asked for has one: what the warning
 			// said is no longer true.
-			if (
-				! view.box.querySelector( '.importers__map-row.is-invalid' )
-			) {
+			if ( ! view.box.querySelector( '.imports__map-row.is-invalid' ) ) {
 				view.quiet();
 			}
 		} );
@@ -277,7 +275,7 @@ export function unmatched( box ) {
 		}
 
 		select
-			.closest( '.importers__map-row' )
+			.closest( '.imports__map-row' )
 			.classList.toggle( 'is-invalid', empty );
 	} );
 

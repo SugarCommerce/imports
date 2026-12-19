@@ -2,7 +2,7 @@
 /**
  * WordPress stubs.
  *
- * @package SugarCommerce\Importers
+ * @package SugarCommerce\Imports
  */
 
 declare( strict_types=1 );
@@ -43,28 +43,28 @@ function ri_reset_globals(): void {
 	$GLOBALS['ri_enqueued']    = [];
 
 	foreach ( [ 'importers', 'hooked' ] as $property ) {
-		if ( class_exists( 'SugarCommerce\\Importers\\Importers' ) ) {
-			( new ReflectionProperty( 'SugarCommerce\\Importers\\Importers', $property ) )
+		if ( class_exists( 'SugarCommerce\\Imports\\Importers' ) ) {
+			( new ReflectionProperty( 'SugarCommerce\\Imports\\Importers', $property ) )
 				->setValue( null, 'hooked' === $property ? false : [] );
 		}
 	}
 
 	// Booted once per process, so whichever test registered first would be
 	// the only one to see the rest_api_init hook added.
-	if ( class_exists( 'SugarCommerce\\Importers\\Rest\\Controller' ) ) {
-		( new ReflectionProperty( 'SugarCommerce\\Importers\\Rest\\Controller', 'booted' ) )->setValue( null, false );
+	if ( class_exists( 'SugarCommerce\\Imports\\Rest\\Controller' ) ) {
+		( new ReflectionProperty( 'SugarCommerce\\Imports\\Rest\\Controller', 'booted' ) )->setValue( null, false );
 	}
 
 	if ( isset( $GLOBALS['ri_uploads'] ) && is_dir( $GLOBALS['ri_uploads'] ) ) {
 		ri_remove( $GLOBALS['ri_uploads'] );
 	}
 
-	$GLOBALS['ri_uploads'] = sys_get_temp_dir() . '/sugarcommerce-importers-' . getmypid() . '-' . bin2hex( random_bytes( 4 ) );
+	$GLOBALS['ri_uploads'] = sys_get_temp_dir() . '/sugarcommerce-imports-' . getmypid() . '-' . bin2hex( random_bytes( 4 ) );
 
 	mkdir( $GLOBALS['ri_uploads'], 0777, true );
 
 	if ( class_exists( 'SugarCommerce\\Storage\\Folders\\Folders' ) ) {
-		( new ReflectionProperty( 'SugarCommerce\\Importers\\Csv\\Upload', 'place' ) )->setValue( null, [] );
+		( new ReflectionProperty( 'SugarCommerce\\Imports\\Csv\\Upload', 'place' ) )->setValue( null, [] );
 		SugarCommerce\Storage\Folders\Folders::forget();
 	}
 
@@ -72,11 +72,11 @@ function ri_reset_globals(): void {
 	$_POST  = [];
 	$_FILES = [];
 
-	if ( class_exists( 'SugarCommerce\\Importers\\Row\\Resolve' ) ) {
-		SugarCommerce\Importers\Row\Resolve::forget();
+	if ( class_exists( 'SugarCommerce\\Imports\\Row\\Resolve' ) ) {
+		SugarCommerce\Imports\Row\Resolve::forget();
 	}
 
-	if ( class_exists( 'SugarCommerce\\Importers\\Csv\\Reader' ) ) {
+	if ( class_exists( 'SugarCommerce\\Imports\\Csv\\Reader' ) ) {
 		SugarCommerce\Text\CsvReader::forget();
 	}
 }

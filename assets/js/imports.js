@@ -14,7 +14,7 @@
 import apiFetch from '@wordpress/api-fetch';
 import domReady from '@wordpress/dom-ready';
 
-import { setupOperation } from './importers/operation';
+import { setupOperation } from './imports/operation';
 
 domReady( () => {
 	document

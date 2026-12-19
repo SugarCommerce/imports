@@ -10,8 +10,8 @@ import {
 	picked,
 	problemWith,
 	showChosen,
-} from '../../assets/js/importers/choose';
-import { createView } from '../../assets/js/importers/view';
+} from '../../assets/js/imports/choose';
+import { createView } from '../../assets/js/imports/view';
 import {
 	FakeTransfer,
 	controlFiles,

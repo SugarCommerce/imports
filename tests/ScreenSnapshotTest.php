@@ -2,15 +2,15 @@
 /**
  * The screen's markup, as a whole.
  *
- * @package SugarCommerce\Importers
+ * @package SugarCommerce\Imports
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers\Tests;
+namespace SugarCommerce\Imports\Tests;
 
-use SugarCommerce\Importers\Importers;
-use SugarCommerce\Importers\Screen;
+use SugarCommerce\Imports\Importers;
+use SugarCommerce\Imports\Screen;
 use PHPUnit\Framework\TestCase;
 
 /**

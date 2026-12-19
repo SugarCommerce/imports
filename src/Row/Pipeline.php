@@ -2,7 +2,7 @@
 /**
  * Pipeline
  *
- * @package     SugarCommerce\Importers
+ * @package     SugarCommerce\Imports
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,7 +10,7 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers\Row;
+namespace SugarCommerce\Imports\Row;
 
 use SugarCommerce\Support\Cast;
 use WP_Error;

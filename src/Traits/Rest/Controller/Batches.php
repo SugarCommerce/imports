@@ -2,18 +2,18 @@
 /**
  * Batches
  *
- * @package SugarCommerce\Importers
+ * @package SugarCommerce\Imports
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers\Traits\Rest\Controller;
+namespace SugarCommerce\Imports\Traits\Rest\Controller;
 
 use SugarCommerce\Text\CsvReader;
-use SugarCommerce\Importers\Csv\Upload;
-use SugarCommerce\Importers\Operation;
-use SugarCommerce\Importers\Progress;
-use SugarCommerce\Importers\Row\Resolve;
+use SugarCommerce\Imports\Csv\Upload;
+use SugarCommerce\Imports\Operation;
+use SugarCommerce\Imports\Progress;
+use SugarCommerce\Imports\Row\Resolve;
 use SugarCommerce\Jobs\Budget;
 use WP_Error;
 use WP_REST_Request;

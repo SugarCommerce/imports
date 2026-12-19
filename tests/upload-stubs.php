@@ -6,12 +6,12 @@
  * has no request. Upload calls the function unqualified, so this one, in
  * Upload's namespace, is found before the global one, and moves any file.
  *
- * @package SugarCommerce\Importers
+ * @package SugarCommerce\Imports
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers\Csv;
+namespace SugarCommerce\Imports\Csv;
 
 /**
  * Move a file, as if it had been uploaded.

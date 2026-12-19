@@ -2,18 +2,18 @@
 /**
  * Where an uploaded file is kept, under what name, and for how long.
  *
- * @package SugarCommerce\Importers
+ * @package SugarCommerce\Imports
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers\Tests;
+namespace SugarCommerce\Imports\Tests;
 
 use PHPUnit\Framework\TestCase;
-use SugarCommerce\Importers\Csv\Upload;
-use SugarCommerce\Importers\Importers;
-use SugarCommerce\Importers\Rest\Controller;
-use SugarCommerce\Importers\Utils\Runtime;
+use SugarCommerce\Imports\Csv\Upload;
+use SugarCommerce\Imports\Importers;
+use SugarCommerce\Imports\Rest\Controller;
+use SugarCommerce\Imports\Utils\Runtime;
 use SugarCommerce\Storage\Folders\Folders;
 use SugarCommerce\Text\CsvReader;
 use WP_REST_Request;

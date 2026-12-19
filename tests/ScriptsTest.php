@@ -2,12 +2,12 @@
 /**
  * Built script tests.
  *
- * @package SugarCommerce\Importers
+ * @package SugarCommerce\Imports
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers\Tests;
+namespace SugarCommerce\Imports\Tests;
 
 use PHPUnit\Framework\TestCase;
 use SugarCommerce\Plugin\Assets;
@@ -22,7 +22,7 @@ final class ScriptsTest extends TestCase {
 	/**
 	 * Every entry the PHP loads.
 	 */
-	private const ENTRIES = [ 'importers' ];
+	private const ENTRIES = [ 'imports' ];
 
 	/**
 	 * A file of the package, for the asset helper to find it from.
@@ -54,7 +54,7 @@ final class ScriptsTest extends TestCase {
 	public function test_the_build_imports_api_fetch_and_i18n(): void {
 		$this->assertSame(
 			[ 'wp-api-fetch', 'wp-dom-ready', 'wp-i18n' ],
-			Assets::built_manifest( self::FILE, 'importers' )['dependencies']
+			Assets::built_manifest( self::FILE, 'imports' )['dependencies']
 		);
 	}
 
@@ -64,7 +64,7 @@ final class ScriptsTest extends TestCase {
 	public function test_the_screen_loads_the_build_under_its_handle(): void {
 		$source = (string) file_get_contents( self::FILE );
 
-		$this->assertStringContainsString( "Assets::enqueue_built_script( Runtime::handle(), __FILE__, 'importers' );", $source );
+		$this->assertStringContainsString( "Assets::enqueue_built_script( Runtime::handle(), __FILE__, 'imports' );", $source );
 	}
 
 	/**
@@ -72,7 +72,7 @@ final class ScriptsTest extends TestCase {
 	 * of them directly: only the build is enqueued.
 	 */
 	public function test_nothing_loads_the_sources(): void {
-		$this->assertFileExists( dirname( __DIR__ ) . '/assets/js/importers.js' );
+		$this->assertFileExists( dirname( __DIR__ ) . '/assets/js/imports.js' );
 
 		foreach ( glob( dirname( __DIR__ ) . '/src/{,*/,*/*/,*/*/*/}*.php', GLOB_BRACE ) as $file ) {
 			$this->assertStringNotContainsString( "'js/", (string) file_get_contents( $file ), basename( $file ) );

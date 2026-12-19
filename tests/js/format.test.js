@@ -86,7 +86,7 @@ describe( 'settings', () => {
 		box.id = 'shop-orders';
 		box.dataset.importer = 'shop';
 		box.dataset.operation = 'orders';
-		box.dataset.rest = 'https://example.test/wp-json/x-importers/v1';
+		box.dataset.rest = 'https://example.test/wp-json/x-imports/v1';
 		box.dataset.nonce = 'n0nce';
 		box.dataset.maxSize = '8388608';
 
@@ -94,7 +94,7 @@ describe( 'settings', () => {
 			id: 'shop-orders',
 			importer: 'shop',
 			operation: 'orders',
-			rest: 'https://example.test/wp-json/x-importers/v1/',
+			rest: 'https://example.test/wp-json/x-imports/v1/',
 			nonce: 'n0nce',
 			maxSize: 8388608,
 		} );

@@ -2,7 +2,7 @@
 /**
  * PHPUnit bootstrap.
  *
- * @package SugarCommerce\Importers
+ * @package SugarCommerce\Imports
  */
 
 declare( strict_types=1 );

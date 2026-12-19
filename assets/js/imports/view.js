@@ -33,7 +33,7 @@ export function createView( box ) {
 
 	const heading = ( section ) =>
 		box.querySelector(
-			'[data-step="' + section + '"] .importers__card-title'
+			'[data-step="' + section + '"] .imports__card-title'
 		);
 
 	/**
@@ -70,7 +70,7 @@ export function createView( box ) {
 		} );
 
 		const label = box.querySelector(
-			'[data-marker="' + name + '"] .importers__step-label'
+			'[data-marker="' + name + '"] .imports__step-label'
 		);
 
 		region( 'step-number' ).textContent = count( at + 1 );
@@ -98,7 +98,7 @@ export function createView( box ) {
 	 * @param {string} message What, in words.
 	 */
 	function alert( message ) {
-		const notice = make( 'div', 'importers__alert' );
+		const notice = make( 'div', 'imports__alert' );
 
 		notice.appendChild( icon( 'warning', box.ownerDocument ) );
 		notice.appendChild( make( 'p', '', message ) );

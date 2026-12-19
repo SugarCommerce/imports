@@ -2,15 +2,15 @@
 /**
  * Files
  *
- * @package SugarCommerce\Importers
+ * @package SugarCommerce\Imports
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers\Traits\Rest\Controller;
+namespace SugarCommerce\Imports\Traits\Rest\Controller;
 
 use SugarCommerce\Text\CsvReader;
-use SugarCommerce\Importers\Csv\Upload;
+use SugarCommerce\Imports\Csv\Upload;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;

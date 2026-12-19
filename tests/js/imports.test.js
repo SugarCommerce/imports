@@ -6,7 +6,7 @@
 
 import { describe, expect, test, vi } from 'vitest';
 
-import { save } from '../../assets/js/importers/sample';
+import { save } from '../../assets/js/imports/sample';
 import { loadScreen, press, settle } from './support/screen';
 
 const ready = vi.hoisted( () => ( { run: null } ) );
@@ -31,7 +31,7 @@ describe( 'the entry', () => {
 		other.dataset.nonce = 'other';
 		box.after( other );
 
-		await import( '../../assets/js/importers.js' );
+		await import( '../../assets/js/imports.js' );
 
 		expect( typeof ready.run ).toBe( 'function' );
 
@@ -64,11 +64,11 @@ describe( 'the entry', () => {
 			] )
 		).toEqual( [
 			[
-				'https://example.test/wp-json/sugarcommerce-importers/v1/sample?page=shop&operation=orders',
+				'https://example.test/wp-json/sugarcommerce-imports/v1/sample?page=shop&operation=orders',
 				'other',
 			],
 			[
-				'https://example.test/wp-json/sugarcommerce-importers/v1/sample?page=myplugin&operation=products',
+				'https://example.test/wp-json/sugarcommerce-imports/v1/sample?page=myplugin&operation=products',
 				'nonce',
 			],
 		] );

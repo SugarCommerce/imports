@@ -6,7 +6,7 @@
 import { beforeEach, describe, expect, test } from 'vitest';
 
 import { icon } from '../../assets/js/lib/dom';
-import { STEPS, createView } from '../../assets/js/importers/view';
+import { STEPS, createView } from '../../assets/js/imports/view';
 import { loadScreen, said } from './support/screen';
 
 let box;
@@ -152,7 +152,7 @@ describe( 'saying something went wrong', () => {
 		view.alert( 'That <b>file</b> is empty.' );
 
 		const notice = box.querySelector(
-			'[data-region="alert"] .importers__alert'
+			'[data-region="alert"] .imports__alert'
 		);
 
 		expect( notice.querySelector( 'svg' ) ).not.toBeNull();
@@ -163,7 +163,7 @@ describe( 'saying something went wrong', () => {
 
 		view.alert( 'Another.' );
 		expect(
-			box.querySelectorAll( '[data-region="alert"] .importers__alert' )
+			box.querySelectorAll( '[data-region="alert"] .imports__alert' )
 		).toHaveLength( 1 );
 
 		view.quiet();
@@ -177,7 +177,7 @@ describe( 'icons', () => {
 	test( 'a copy of the one the screen printed, or nothing', () => {
 		const success = icon( 'success' );
 		const printed = document
-			.querySelector( 'template.importers__icons' )
+			.querySelector( 'template.imports__icons' )
 			.content.querySelector( '[data-icon="success"]' ).firstElementChild;
 
 		expect( success.outerHTML ).toBe( printed.outerHTML );
@@ -189,7 +189,7 @@ describe( 'icons', () => {
 		expect( none.nodeType ).toBe( window.Node.TEXT_NODE );
 		expect( none.textContent ).toBe( '' );
 
-		document.querySelector( 'template.importers__icons' ).remove();
+		document.querySelector( 'template.imports__icons' ).remove();
 		expect( icon( 'success' ).nodeType ).toBe( window.Node.TEXT_NODE );
 	} );
 } );

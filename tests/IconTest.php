@@ -2,17 +2,17 @@
 /**
  * Tab and operation icon tests.
  *
- * @package SugarCommerce\Importers
+ * @package SugarCommerce\Imports
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers\Tests;
+namespace SugarCommerce\Imports\Tests;
 
 use SugarCommerce\Fields\Icons\Icons;
-use SugarCommerce\Importers\Importer;
-use SugarCommerce\Importers\Importers;
-use SugarCommerce\Importers\Screen;
+use SugarCommerce\Imports\Importer;
+use SugarCommerce\Imports\Importers;
+use SugarCommerce\Imports\Screen;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -91,7 +91,7 @@ final class IconTest extends TestCase {
 	 * @return string
 	 */
 	private static function heading( string $html ): string {
-		preg_match( '#<span class="importers__head-icon">(.*?)</span><div class="importers__head-text"><h2 class="importers__title">(.*?)</h2>#s', $html, $match );
+		preg_match( '#<span class="imports__head-icon">(.*?)</span><div class="imports__head-text"><h2 class="imports__title">(.*?)</h2>#s', $html, $match );
 
 		return ltrim( ( $match[1] ?? '' ) . ' ' . ( $match[2] ?? '' ) );
 	}
@@ -152,13 +152,13 @@ final class IconTest extends TestCase {
 			]
 		);
 
-		preg_match_all( '#<a [^>]*class="importers__tab[^"]*"[^>]*>(.*?)</a>#s', $html, $tabs );
+		preg_match_all( '#<a [^>]*class="imports__tab[^"]*"[^>]*>(.*?)</a>#s', $html, $tabs );
 
 		$this->assertSame(
 			[
-				Icons::render( 'heroicons-outline:users' ) . '<span class="importers__tab-label">Catalogue</span>',
-				'<span class="dashicons dashicons-groups sugarcommerce-icon" aria-hidden="true"></span><span class="importers__tab-label">People</span>',
-				'<span class="importers__tab-label">Plain</span>',
+				Icons::render( 'heroicons-outline:users' ) . '<span class="imports__tab-label">Catalogue</span>',
+				'<span class="dashicons dashicons-groups sugarcommerce-icon" aria-hidden="true"></span><span class="imports__tab-label">People</span>',
+				'<span class="imports__tab-label">Plain</span>',
 			],
 			$tabs[1]
 		);

@@ -2,15 +2,15 @@
 /**
  * Runtime name derivation tests.
  *
- * @package SugarCommerce\Importers
+ * @package SugarCommerce\Imports
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers\Tests;
+namespace SugarCommerce\Imports\Tests;
 
 use PHPUnit\Framework\TestCase;
-use SugarCommerce\Importers\Utils\Runtime;
+use SugarCommerce\Imports\Utils\Runtime;
 
 /**
  * Routes, handles, hooks and keys come from the namespace this copy is
@@ -25,14 +25,14 @@ final class RuntimeTest extends TestCase {
 	 * names.
 	 */
 	public function test_a_plugins_own_lib_namespace_names_the_build(): void {
-		$this->assertSame( 'arraypress-edd-fraudfilter-sugarcommerce-importers', Runtime::prefix_for( 'ArrayPress\\EDD\\FraudFilter\\Lib\\Importers\\Utils' ) );
+		$this->assertSame( 'arraypress-edd-fraudfilter-sugarcommerce-imports', Runtime::prefix_for( 'ArrayPress\\EDD\\FraudFilter\\Lib\\Importers\\Utils' ) );
 		$this->assertNotSame(
 			Runtime::prefix_for( 'ArrayPress\\EDD\\FraudFilter\\Lib\\Importers\\Utils' ),
 			Runtime::prefix_for( 'ArrayPress\\EDD\\SalePrices\\Lib\\Importers\\Utils' ),
 			'Two plugins of one vendor share a name.'
 		);
-		$this->assertSame( 'playground-sugarcommerce-importers', Runtime::prefix_for( 'Playground\\Lib\\Importers\\Utils' ), 'A one-segment Lib changed its name.' );
-		$this->assertSame( 'sugarcart-sugarcommerce-importers', Runtime::prefix_for( 'SugarCart\\Vendor\\SugarCommerce\\Importers\\Utils' ), 'A prefix changed its name.' );
-		$this->assertSame( 'sugarcommerce-importers', Runtime::prefix_for( 'SugarCommerce\\Importers\\Utils' ), 'The unprefixed copy changed its name.' );
+		$this->assertSame( 'playground-sugarcommerce-imports', Runtime::prefix_for( 'Playground\\Lib\\Importers\\Utils' ), 'A one-segment Lib changed its name.' );
+		$this->assertSame( 'sugarcart-sugarcommerce-imports', Runtime::prefix_for( 'SugarCart\\Vendor\\SugarCommerce\\Imports\\Utils' ), 'A prefix changed its name.' );
+		$this->assertSame( 'sugarcommerce-imports', Runtime::prefix_for( 'SugarCommerce\\Imports\\Utils' ), 'The unprefixed copy changed its name.' );
 	}
 }

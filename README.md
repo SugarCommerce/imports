@@ -1,4 +1,4 @@
-# SugarCommerce Importers
+# SugarCommerce Imports
 
 A CSV import screen: column matching, typed and checked values, a dry run
 and batching, from a description of the fields.
@@ -28,13 +28,13 @@ handles a single row.
 ## Installation
 
 ```bash
-composer require sugarcommerce/importers
+composer require sugarcommerce/imports
 ```
 
 ## Quick start
 
 ```php
-use SugarCommerce\Importers\Importers;
+use SugarCommerce\Imports\Importers;
 
 add_action( 'init', function () {
 	Importers::register( 'myplugin-import', [
@@ -188,7 +188,7 @@ with each cell made safe to open in a spreadsheet by `sugarcommerce/text`'s
 ## Files
 
 An upload must have a `.csv` name and CSV inside it. It is stored in
-`uploads/{key}/` (`uploads/sugarcommerce_importers/` unprefixed), a folder
+`uploads/{key}/` (`uploads/sugarcommerce_imports/` unprefixed), a folder
 registered with `sugarcommerce/storage` as soon as a screen is -- an
 .htaccess that refuses everything, index files, `Folders::server_rules()`
 for nginx, and listed in `Folders::all()` for a plugin that checks its
@@ -246,8 +246,8 @@ drawn by WordPress's admin menu, so it stays a Dashicons class, a URL or a
 ## The scripts
 
 Plain JavaScript in ES modules (`assets/js`), each with one job, built by
-`@wordpress/scripts` into `assets/build` -- one file, `importers.js`, with an
-`importers.asset.php` naming the WordPress scripts it imports
+`@wordpress/scripts` into `assets/build` -- one file, `imports.js`, with an
+`imports.asset.php` naming the WordPress scripts it imports
 (`wp-api-fetch`, `wp-dom-ready`, `wp-i18n`) and a version that changes with
 its contents. `Importer::enqueue()` loads it on the screen's own page with
 `SugarCommerce\Plugin\Assets::enqueue_built_script()`, under the copy's
@@ -256,14 +256,14 @@ handle (`Runtime::handle()`), in the footer, its words translated in the
 
 | Module | Its job |
 |---|---|
-| `importers.js` | The entry: once the page is ready, every `[data-importer][data-operation]` on it is wired up |
-| `importers/operation` | One operation: what each `data-action` button does, every button waiting while one runs, a failure said above the step |
-| `importers/view` | The operation's regions and buttons, the step shown and the segments moved along to it |
-| `importers/choose` | A file that is not a `.csv` or is over the site's limit turned away before it is sent; a file dropped on the zone put into the input; the chosen file's name and size |
-| `importers/mapping` | The matching rows, read from the columns table; the obvious header chosen (case, spaces and punctuation aside); what the first row holds; a required column left empty marked |
-| `importers/walk` | The batches: each starts where the server said the last stopped, and one that gets nowhere ends the walk rather than looping |
-| `importers/report` | The bar, then how a check or an import went, the rows with problems, and what comes next |
-| `importers/sample` | The sample file handed over as a download |
+| `imports.js` | The entry: once the page is ready, every `[data-importer][data-operation]` on it is wired up |
+| `imports/operation` | One operation: what each `data-action` button does, every button waiting while one runs, a failure said above the step |
+| `imports/view` | The operation's regions and buttons, the step shown and the segments moved along to it |
+| `imports/choose` | A file that is not a `.csv` or is over the site's limit turned away before it is sent; a file dropped on the zone put into the input; the chosen file's name and size |
+| `imports/mapping` | The matching rows, read from the columns table; the obvious header chosen (case, spaces and punctuation aside); what the first row holds; a required column left empty marked |
+| `imports/walk` | The batches: each starts where the server said the last stopped, and one that gets nowhere ends the walk rather than looping |
+| `imports/report` | The bar, then how a check or an import went, the rows with problems, and what comes next |
+| `imports/sample` | The sample file handed over as a download |
 | `lib/config` | The one reader of what PHP printed: the operation element's `data-*` |
 | `lib/rest` | Every request, through `@wordpress/api-fetch`; every failure as words a person can act on |
 | `lib/format`, `lib/dom` | Numbers, sizes and lists as a reader writes them; elements built with `textContent`, so a file's own words are never markup |
@@ -272,7 +272,7 @@ What other code may rely on is unchanged:
 
 * the handle, `Runtime::handle()`, and every class and `data-*` attribute
   the screen prints or the script adds (`data-state`, `is-current`,
-  `is-done`, `is-dragging`, `is-invalid`, `aria-busy`, the `importers__*`
+  `is-done`, `is-dragging`, `is-invalid`, `aria-busy`, the `imports__*`
   rows, figures and problem list);
 * every request, each with `X-WP-Nonce`: `upload` (the file as
   `import_file`, with `page`), `file/{uuid}` (its first rows, and `DELETE`
@@ -301,13 +301,13 @@ CI builds again and fails when the result differs from what was committed.
 
 Bundled by Strauss into two plugins, each copy has its own REST namespace,
 script handle, transient keys and sweep hook, worked out from its prefixed
-namespace (`Utils\Runtime`): `sugarcommerce-importers` unprefixed,
-`{prefix}-sugarcommerce-importers` in a prefixed build. The REST namespace
+namespace (`Utils\Runtime`): `sugarcommerce-imports` unprefixed,
+`{prefix}-sugarcommerce-imports` in a prefixed build. The REST namespace
 matters most: same-path routes are appended rather than replaced, so a shared
 one would let the plugin that registered first answer the other's imports. A
 prefix that itself starts `SugarCommerce\` keeps all its segments --
 `SugarCommerce\Playground\Vendor\` gives
-`sugarcommerce-playground-vendor-sugarcommerce-importers/v1` -- so a plugin of
+`sugarcommerce-playground-vendor-sugarcommerce-imports/v1` -- so a plugin of
 the family is never taken for an unprefixed copy.
 
 ## Security

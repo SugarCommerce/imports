@@ -2,18 +2,18 @@
 /**
  * Run tests.
  *
- * @package SugarCommerce\Importers
+ * @package SugarCommerce\Imports
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers\Tests;
+namespace SugarCommerce\Imports\Tests;
 
 use SugarCommerce\Text\CsvReader;
-use SugarCommerce\Importers\Csv\Sample;
-use SugarCommerce\Importers\Importers;
-use SugarCommerce\Importers\Rest\Controller;
-use SugarCommerce\Importers\Utils\Runtime;
+use SugarCommerce\Imports\Csv\Sample;
+use SugarCommerce\Imports\Importers;
+use SugarCommerce\Imports\Rest\Controller;
+use SugarCommerce\Imports\Utils\Runtime;
 use PHPUnit\Framework\TestCase;
 use WP_REST_Request;
 

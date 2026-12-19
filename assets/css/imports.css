@@ -15,49 +15,49 @@
  * Written with logical properties (inline-start, not left), so the one file
  * serves right-to-left languages with no second sheet.
  *
- * @package SugarCommerce\Importers
+ * @package SugarCommerce\Imports
  */
 
-.importers {
-	--importers-accent: var(--wp-admin-theme-color, #2271b1);
-	--importers-accent-hover: var(--wp-admin-theme-color-darker-10, #135e96);
-	--importers-accent-soft: color-mix(in srgb, var(--importers-accent) 10%, #fff);
-	--importers-card-border: #e3e3e6;
-	--importers-card-radius: 12px;
-	--importers-inner-radius: 10px;
-	--importers-control-border: #c4c7cc;
-	--importers-control-radius: 8px;
-	--importers-text: #1f2124;
-	--importers-text-muted: #5c5f66;
-	--importers-hairline: #f1f1f3;
-	--importers-subtle: #f6f7f7;
-	--importers-success: #0a6b2d;
-	--importers-success-soft: #dff5e3;
-	--importers-warning: #6b4a00;
-	--importers-warning-soft: #fbefc9;
-	--importers-danger: #a8201f;
-	--importers-danger-soft: #fbe3e4;
-	--importers-width: 880px;
+.imports {
+	--imports-accent: var(--wp-admin-theme-color, #2271b1);
+	--imports-accent-hover: var(--wp-admin-theme-color-darker-10, #135e96);
+	--imports-accent-soft: color-mix(in srgb, var(--imports-accent) 10%, #fff);
+	--imports-card-border: #e3e3e6;
+	--imports-card-radius: 12px;
+	--imports-inner-radius: 10px;
+	--imports-control-border: #c4c7cc;
+	--imports-control-radius: 8px;
+	--imports-text: #1f2124;
+	--imports-text-muted: #5c5f66;
+	--imports-hairline: #f1f1f3;
+	--imports-subtle: #f6f7f7;
+	--imports-success: #0a6b2d;
+	--imports-success-soft: #dff5e3;
+	--imports-warning: #6b4a00;
+	--imports-warning-soft: #fbefc9;
+	--imports-danger: #a8201f;
+	--imports-danger-soft: #fbe3e4;
+	--imports-width: 880px;
 
-	max-width: var(--importers-width);
-	color: var(--importers-text);
+	max-width: var(--imports-width);
+	color: var(--imports-text);
 }
 
-.importers *,
-.importers *::before,
-.importers *::after {
+.imports *,
+.imports *::before,
+.imports *::after {
 	box-sizing: border-box;
 }
 
 /* Every section, row and region the script shows and hides. A rule below
    that sets display would otherwise win over the attribute. */
-.importers [hidden] {
+.imports [hidden] {
 	display: none !important;
 }
 
-.importers__intro {
+.imports__intro {
 	margin: 4px 0 0;
-	color: var(--importers-text-muted);
+	color: var(--imports-text-muted);
 	font-size: 13px;
 	line-height: 1.5;
 }
@@ -70,7 +70,7 @@
    than wrapping to a second row.
    ========================================================================== */
 
-.importers__tabs {
+.imports__tabs {
 	display: flex;
 	gap: 4px;
 	width: fit-content;
@@ -79,17 +79,17 @@
 	padding: 4px;
 	overflow-x: auto;
 	overscroll-behavior-x: contain;
-	border: 1px solid var(--importers-card-border);
-	border-radius: var(--importers-inner-radius);
+	border: 1px solid var(--imports-card-border);
+	border-radius: var(--imports-inner-radius);
 	background: #fff;
 	scrollbar-width: none;
 }
 
-.importers__tabs::-webkit-scrollbar {
+.imports__tabs::-webkit-scrollbar {
 	display: none;
 }
 
-.importers__tab {
+.imports__tab {
 	display: inline-flex;
 	flex: 0 0 auto;
 	align-items: center;
@@ -106,32 +106,32 @@
 	transition: background-color 0.12s, color 0.12s;
 }
 
-.importers__tab:hover {
-	background: var(--importers-subtle);
-	color: var(--importers-text);
+.imports__tab:hover {
+	background: var(--imports-subtle);
+	color: var(--imports-text);
 }
 
-.importers__tab.is-current,
-.importers__tab.is-current:hover {
+.imports__tab.is-current,
+.imports__tab.is-current:hover {
 	background: #f0f0f1;
 	color: #1d2327;
 	font-weight: 600;
 }
 
 /* Inside the pill: the row can scroll, and a ring outside it is clipped. */
-.importers__tab:focus {
+.imports__tab:focus {
 	box-shadow: none;
-	outline: 2px solid var(--importers-accent);
+	outline: 2px solid var(--imports-accent);
 	outline-offset: -2px;
 }
 
-.importers__tab:focus:not(:focus-visible) {
+.imports__tab:focus:not(:focus-visible) {
 	outline: 0;
 }
 
 /* An icon is a Dashicon's span or an inline SVG; both are drawn in the
    middle of the line rather than on its top edge. */
-.importers__tab .sugarcommerce-icon {
+.imports__tab .sugarcommerce-icon {
 	flex: 0 0 auto;
 	width: 18px;
 	height: 18px;
@@ -140,48 +140,48 @@
 	line-height: 1;
 }
 
-.importers__tab.is-current .sugarcommerce-icon {
-	color: var(--importers-accent);
+.imports__tab.is-current .sugarcommerce-icon {
+	color: var(--imports-accent);
 }
 
 /* ==========================================================================
    Cards
    ========================================================================== */
 
-.importers__operation,
-.importers__section {
+.imports__operation,
+.imports__section {
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
 }
 
-.importers__operation {
+.imports__operation {
 	margin-top: 16px;
 }
 
-.importers__card {
+.imports__card {
 	margin: 0;
 	padding: 20px 24px;
-	border: 1px solid var(--importers-card-border);
-	border-radius: var(--importers-card-radius);
+	border: 1px solid var(--imports-card-border);
+	border-radius: var(--imports-card-radius);
 	background: #fff;
 	box-shadow: 0 1px 2px rgba(17, 18, 20, 0.04);
 }
 
-.importers__empty {
+.imports__empty {
 	margin-top: 16px;
 }
 
-.importers__empty p {
+.imports__empty p {
 	margin: 0;
-	color: var(--importers-text-muted);
+	color: var(--imports-text-muted);
 }
 
-.importers__card-header {
+.imports__card-header {
 	margin: 0 0 16px;
 }
 
-.importers__card-header--split {
+.imports__card-header--split {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: flex-start;
@@ -189,15 +189,15 @@
 	gap: 12px 16px;
 }
 
-.importers__card-header--split > div {
+.imports__card-header--split > div {
 	flex: 1 1 260px;
 	min-width: 0;
 }
 
-.importers .importers__card-title {
+.imports .imports__card-title {
 	margin: 0;
 	padding: 0;
-	color: var(--importers-text);
+	color: var(--imports-text);
 	font-size: 14px;
 	font-weight: 600;
 	line-height: 1.4;
@@ -205,68 +205,68 @@
 
 /* Focus is put on a heading by the script, so a screen reader starts the
    new step from its name. Nothing to draw a ring around for anyone else. */
-.importers__card-title:focus {
+.imports__card-title:focus {
 	outline: none;
 }
 
-.importers__card-description {
+.imports__card-description {
 	margin: 4px 0 0;
-	color: var(--importers-text-muted);
+	color: var(--imports-text-muted);
 	font-size: 13px;
 	line-height: 1.5;
 }
 
-.importers__card-description:empty {
+.imports__card-description:empty {
 	display: none;
 }
 
 /* The operation: its icon, title and description, and the steps. */
-.importers__head-row {
+.imports__head-row {
 	display: flex;
 	align-items: flex-start;
 	gap: 14px;
 }
 
-.importers__head-icon {
+.imports__head-icon {
 	display: inline-flex;
 	flex: 0 0 auto;
 	align-items: center;
 	justify-content: center;
 	width: 40px;
 	height: 40px;
-	border-radius: var(--importers-inner-radius);
-	background: var(--importers-accent-soft);
-	color: var(--importers-accent);
+	border-radius: var(--imports-inner-radius);
+	background: var(--imports-accent-soft);
+	color: var(--imports-accent);
 }
 
-.importers__head-icon .sugarcommerce-icon {
+.imports__head-icon .sugarcommerce-icon {
 	width: 20px;
 	height: 20px;
 	font-size: 20px;
 	line-height: 1;
 }
 
-.importers__head-icon:empty {
+.imports__head-icon:empty {
 	display: none;
 }
 
-.importers__head-text {
+.imports__head-text {
 	min-width: 0;
 	padding-top: 1px;
 }
 
-.importers .importers__title {
+.imports .imports__title {
 	margin: 0;
 	padding: 0;
-	color: var(--importers-text);
+	color: var(--imports-text);
 	font-size: 16px;
 	font-weight: 600;
 	line-height: 1.4;
 }
 
-.importers__description {
+.imports__description {
 	margin: 2px 0 0;
-	color: var(--importers-text-muted);
+	color: var(--imports-text-muted);
 	font-size: 13px;
 	line-height: 1.5;
 }
@@ -280,23 +280,23 @@
    screen; on a phone the names go and the count says where you are.
    ========================================================================== */
 
-.importers__count {
+.imports__count {
 	margin: 20px 0 0;
 	padding-top: 16px;
-	border-top: 1px solid var(--importers-hairline);
-	color: var(--importers-text-muted);
+	border-top: 1px solid var(--imports-hairline);
+	color: var(--imports-text-muted);
 	font-size: 13px;
 	font-weight: 500;
 	line-height: 1.4;
 }
 
-.importers__count-number,
-.importers__count-name {
-	color: var(--importers-text);
+.imports__count-number,
+.imports__count-name {
+	color: var(--imports-text);
 	font-weight: 600;
 }
 
-.importers__steps {
+.imports__steps {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 6px;
@@ -305,39 +305,39 @@
 	list-style: none;
 }
 
-.importers__step {
+.imports__step {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
 	min-width: 0;
 	margin: 0;
-	color: var(--importers-text-muted);
+	color: var(--imports-text-muted);
 	font-size: 12px;
 	line-height: 1.35;
 }
 
-.importers__step-bar {
+.imports__step-bar {
 	display: block;
 	height: 6px;
 	border-radius: 999px;
-	background: var(--importers-card-border);
+	background: var(--imports-card-border);
 	transition: background 0.2s;
 }
 
-.importers__step.is-done .importers__step-bar {
-	background: var(--importers-accent);
+.imports__step.is-done .imports__step-bar {
+	background: var(--imports-accent);
 }
 
-.importers__step.is-current .importers__step-bar {
-	background: linear-gradient(to right, var(--importers-accent) 50%, var(--importers-card-border) 50%);
+.imports__step.is-current .imports__step-bar {
+	background: linear-gradient(to right, var(--imports-accent) 50%, var(--imports-card-border) 50%);
 }
 
-[dir="rtl"] .importers__step.is-current .importers__step-bar {
-	background: linear-gradient(to left, var(--importers-accent) 50%, var(--importers-card-border) 50%);
+[dir="rtl"] .imports__step.is-current .imports__step-bar {
+	background: linear-gradient(to left, var(--imports-accent) 50%, var(--imports-card-border) 50%);
 }
 
 /* One line, cut short rather than broken mid-word. */
-.importers__step-label {
+.imports__step-label {
 	display: flex;
 	align-items: center;
 	gap: 3px;
@@ -346,22 +346,22 @@
 	white-space: nowrap;
 }
 
-.importers__step.is-current .importers__step-label {
-	color: var(--importers-text);
+.imports__step.is-current .imports__step-label {
+	color: var(--imports-text);
 	font-weight: 600;
 }
 
-.importers__step-tick {
+.imports__step-tick {
 	display: none;
 	flex: 0 0 auto;
-	color: var(--importers-accent);
+	color: var(--imports-accent);
 }
 
-.importers__step.is-done .importers__step-tick {
+.imports__step.is-done .imports__step-tick {
 	display: inline-flex;
 }
 
-.importers__step-tick .sugarcommerce-icon {
+.imports__step-tick .sugarcommerce-icon {
 	width: 14px;
 	height: 14px;
 	font-size: 14px;
@@ -377,11 +377,11 @@
    zone instead.
    ========================================================================== */
 
-.importers__drop {
+.imports__drop {
 	position: relative;
 }
 
-.importers__file {
+.imports__file {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -394,136 +394,136 @@
 	white-space: nowrap;
 }
 
-.importers__drop-label {
+.imports__drop-label {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	gap: 6px;
 	padding: 28px 20px 20px;
-	border: 1.5px dashed var(--importers-control-border);
-	border-radius: var(--importers-inner-radius);
+	border: 1.5px dashed var(--imports-control-border);
+	border-radius: var(--imports-inner-radius);
 	background: #fafafb;
 	text-align: center;
 	cursor: pointer;
 	transition: border-color 0.12s, background-color 0.12s;
 }
 
-.importers__drop-label:hover,
-.importers__drop.is-dragging .importers__drop-label {
-	border-color: var(--importers-accent);
-	background: var(--importers-accent-soft);
+.imports__drop-label:hover,
+.imports__drop.is-dragging .imports__drop-label {
+	border-color: var(--imports-accent);
+	background: var(--imports-accent-soft);
 }
 
-.importers__file:focus-visible + .importers__drop-label {
-	border-color: var(--importers-accent);
-	outline: 2px solid var(--importers-accent);
+.imports__file:focus-visible + .imports__drop-label {
+	border-color: var(--imports-accent);
+	outline: 2px solid var(--imports-accent);
 	outline-offset: 2px;
 }
 
-.importers__drop-icon {
+.imports__drop-icon {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	width: 44px;
 	height: 44px;
 	margin-bottom: 4px;
-	border: 1px solid var(--importers-card-border);
+	border: 1px solid var(--imports-card-border);
 	border-radius: 50%;
 	background: #fff;
-	color: var(--importers-accent);
+	color: var(--imports-accent);
 }
 
-.importers__drop-icon .sugarcommerce-icon {
+.imports__drop-icon .sugarcommerce-icon {
 	width: 22px;
 	height: 22px;
 	font-size: 22px;
 	line-height: 1;
 }
 
-.importers__drop-title {
-	color: var(--importers-text);
+.imports__drop-title {
+	color: var(--imports-text);
 	font-size: 14px;
 	font-weight: 600;
 	line-height: 1.4;
 }
 
-.importers__drop-or {
-	color: var(--importers-text-muted);
+.imports__drop-or {
+	color: var(--imports-text-muted);
 	font-size: 12px;
 }
 
 /* Drawn as a secondary button: pressing it is pressing the label. */
-.importers__drop-button {
+.imports__drop-button {
 	display: inline-flex;
 	align-items: center;
 	min-height: 32px;
 	padding: 0 14px;
-	border: 1px solid var(--importers-control-border);
-	border-radius: var(--importers-control-radius);
+	border: 1px solid var(--imports-control-border);
+	border-radius: var(--imports-control-radius);
 	background: #fff;
 	box-shadow: 0 1px 0 rgba(17, 18, 20, 0.04);
-	color: var(--importers-text);
+	color: var(--imports-text);
 	font-size: 13px;
 	font-weight: 500;
 }
 
-.importers__drop-label:hover .importers__drop-button {
-	border-color: var(--importers-accent);
-	color: var(--importers-accent);
+.imports__drop-label:hover .imports__drop-button {
+	border-color: var(--imports-accent);
+	color: var(--imports-accent);
 }
 
-.importers__drop-hint {
+.imports__drop-hint {
 	margin: 10px 0 0;
-	color: var(--importers-text-muted);
+	color: var(--imports-text-muted);
 	font-size: 12px;
 	line-height: 1.5;
 	text-align: center;
 }
 
 /* The chosen file, and the uploaded one over the matching. */
-.importers__file-bar {
+.imports__file-bar {
 	display: flex;
 	align-items: center;
 	gap: 12px;
 	padding: 10px 12px;
-	border: 1px solid var(--importers-card-border);
-	border-radius: var(--importers-inner-radius);
+	border: 1px solid var(--imports-card-border);
+	border-radius: var(--imports-inner-radius);
 	background: #fafafb;
 }
 
-.importers__card-header + .importers__file-bar {
+.imports__card-header + .imports__file-bar {
 	margin-bottom: 16px;
 }
 
-.importers__file-icon {
+.imports__file-icon {
 	display: inline-flex;
 	flex: 0 0 auto;
 	align-items: center;
 	justify-content: center;
 	width: 36px;
 	height: 36px;
-	border-radius: var(--importers-control-radius);
-	background: var(--importers-accent-soft);
-	color: var(--importers-accent);
+	border-radius: var(--imports-control-radius);
+	background: var(--imports-accent-soft);
+	color: var(--imports-accent);
 }
 
-.importers__file-icon .sugarcommerce-icon {
+.imports__file-icon .sugarcommerce-icon {
 	width: 20px;
 	height: 20px;
 	font-size: 20px;
 	line-height: 1;
 }
 
-.importers__file-text {
+.imports__file-text {
 	display: flex;
 	flex: 1 1 auto;
 	flex-direction: column;
 	min-width: 0;
 }
 
-.importers__file-name {
+.imports__file-name {
 	overflow: hidden;
-	color: var(--importers-text);
+	color: var(--imports-text);
 	font-size: 13px;
 	font-weight: 600;
 	line-height: 1.4;
@@ -531,14 +531,14 @@
 	white-space: nowrap;
 }
 
-.importers__file-meta {
-	color: var(--importers-text-muted);
+.imports__file-meta {
+	color: var(--imports-text-muted);
 	font-size: 12px;
 	line-height: 1.4;
 	font-variant-numeric: tabular-nums;
 }
 
-.importers__icon-button {
+.imports__icon-button {
 	display: inline-flex;
 	flex: 0 0 auto;
 	align-items: center;
@@ -547,38 +547,38 @@
 	height: 32px;
 	padding: 0;
 	border: 0;
-	border-radius: var(--importers-control-radius);
+	border-radius: var(--imports-control-radius);
 	background: none;
-	color: var(--importers-text-muted);
+	color: var(--imports-text-muted);
 	cursor: pointer;
 }
 
-.importers__icon-button:hover {
+.imports__icon-button:hover {
 	background: #f0f0f1;
-	color: var(--importers-text);
+	color: var(--imports-text);
 }
 
-.importers__icon-button:focus-visible {
-	outline: 2px solid var(--importers-accent);
+.imports__icon-button:focus-visible {
+	outline: 2px solid var(--imports-accent);
 	outline-offset: 0;
 }
 
-.importers__icon-button .sugarcommerce-icon {
+.imports__icon-button .sugarcommerce-icon {
 	width: 18px;
 	height: 18px;
 	font-size: 18px;
 	line-height: 1;
 }
 
-.importers .importers__link {
+.imports .imports__link {
 	flex: 0 0 auto;
-	color: var(--importers-accent);
+	color: var(--imports-accent);
 	font-size: 13px;
 	text-decoration: none;
 }
 
-.importers .importers__link:hover {
-	color: var(--importers-accent-hover);
+.imports .imports__link:hover {
+	color: var(--imports-accent-hover);
 	text-decoration: underline;
 }
 
@@ -586,7 +586,7 @@
    Buttons: compact, rounded, in the scheme's colour
    ========================================================================== */
 
-.importers__actions {
+.imports__actions {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -594,14 +594,14 @@
 	margin-top: 20px;
 }
 
-.importers .button {
+.imports .button {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 6px;
 	min-height: 36px;
 	padding: 0 14px;
-	border-radius: var(--importers-control-radius);
+	border-radius: var(--imports-control-radius);
 	font-size: 13px;
 	font-weight: 500;
 	line-height: 1.4;
@@ -609,38 +609,38 @@
 
 /* Secondary buttons are quiet: a white button with a grey edge, as the
    drop zone's own is, so the one blue button on a card is the next step. */
-.importers .button:not(.button-primary) {
-	border-color: var(--importers-control-border);
+.imports .button:not(.button-primary) {
+	border-color: var(--imports-control-border);
 	background: #fff;
 	box-shadow: 0 1px 0 rgba(17, 18, 20, 0.04);
-	color: var(--importers-text);
+	color: var(--imports-text);
 }
 
-.importers .button:not(.button-primary):hover {
-	border-color: var(--importers-accent);
+.imports .button:not(.button-primary):hover {
+	border-color: var(--imports-accent);
 	background: #fff;
-	color: var(--importers-accent);
+	color: var(--imports-accent);
 }
 
-.importers .button:not(.button-primary):focus {
-	border-color: var(--importers-accent);
-	box-shadow: 0 0 0 1px var(--importers-accent);
-	color: var(--importers-accent);
+.imports .button:not(.button-primary):focus {
+	border-color: var(--imports-accent);
+	box-shadow: 0 0 0 1px var(--imports-accent);
+	color: var(--imports-accent);
 }
 
-.importers .button-primary {
-	border-color: var(--importers-accent);
-	background: var(--importers-accent);
+.imports .button-primary {
+	border-color: var(--imports-accent);
+	background: var(--imports-accent);
 	font-weight: 600;
 }
 
-.importers .button-primary:hover,
-.importers .button-primary:focus {
-	border-color: var(--importers-accent-hover);
-	background: var(--importers-accent-hover);
+.imports .button-primary:hover,
+.imports .button-primary:focus {
+	border-color: var(--imports-accent-hover);
+	background: var(--imports-accent-hover);
 }
 
-.importers .button .sugarcommerce-icon {
+.imports .button .sugarcommerce-icon {
 	flex: 0 0 auto;
 	width: 16px;
 	height: 16px;
@@ -648,14 +648,14 @@
 	line-height: 1;
 }
 
-.importers__sample {
+.imports__sample {
 	flex: 0 0 auto;
 }
 
-.importers__actions-note {
+.imports__actions-note {
 	flex: 1 1 220px;
 	margin: 0;
-	color: var(--importers-text-muted);
+	color: var(--imports-text-muted);
 	font-size: 12px;
 	line-height: 1.5;
 }
@@ -668,10 +668,10 @@
    a block: the name and its badge on one line, what it holds under them.
    ========================================================================== */
 
-.importers__table {
+.imports__table {
 	width: 100%;
-	border: 1px solid var(--importers-card-border);
-	border-radius: var(--importers-inner-radius);
+	border: 1px solid var(--imports-card-border);
+	border-radius: var(--imports-inner-radius);
 	border-collapse: separate;
 	border-spacing: 0;
 	overflow: hidden;
@@ -679,64 +679,64 @@
 	line-height: 1.5;
 }
 
-.importers__table thead th {
+.imports__table thead th {
 	padding: 9px 14px;
-	border-bottom: 1px solid var(--importers-card-border);
-	background: var(--importers-subtle);
-	color: var(--importers-text-muted);
+	border-bottom: 1px solid var(--imports-card-border);
+	background: var(--imports-subtle);
+	color: var(--imports-text-muted);
 	font-size: 12px;
 	font-weight: 600;
 	text-align: start;
 }
 
-.importers__table tbody th,
-.importers__table tbody td {
+.imports__table tbody th,
+.imports__table tbody td {
 	padding: 12px 14px;
-	border-top: 1px solid var(--importers-hairline);
-	color: var(--importers-text);
+	border-top: 1px solid var(--imports-hairline);
+	color: var(--imports-text);
 	font-weight: 400;
 	text-align: start;
 	vertical-align: top;
 }
 
-.importers__table tbody tr:first-child > * {
+.imports__table tbody tr:first-child > * {
 	border-top: 0;
 }
 
-.importers__table tbody th {
+.imports__table tbody th {
 	width: 34%;
 }
 
-.importers__table .importers__needed {
+.imports__table .imports__needed {
 	width: 1%;
 	text-align: end;
 	white-space: nowrap;
 }
 
-.importers__label {
+.imports__label {
 	display: block;
 	font-weight: 600;
 }
 
 /* The header to use, quietly: the name a file can use without matching. */
-.importers__table code {
+.imports__table code {
 	display: block;
 	margin: 2px 0 0;
 	padding: 0;
 	background: none;
-	color: var(--importers-text-muted);
+	color: var(--imports-text-muted);
 	font-size: 12px;
 	overflow-wrap: anywhere;
 }
 
-.importers__holds {
+.imports__holds {
 	display: block;
 }
 
-.importers__example {
+.imports__example {
 	display: block;
 	margin-top: 2px;
-	color: var(--importers-text-muted);
+	color: var(--imports-text-muted);
 	font-size: 12px;
 	overflow-wrap: anywhere;
 }
@@ -745,84 +745,84 @@
    Matching columns
    ========================================================================== */
 
-.importers__map {
-	border: 1px solid var(--importers-card-border);
-	border-radius: var(--importers-inner-radius);
+.imports__map {
+	border: 1px solid var(--imports-card-border);
+	border-radius: var(--imports-inner-radius);
 }
 
-.importers__map-row {
+.imports__map-row {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	align-items: start;
 	gap: 8px 20px;
 	padding: 12px 16px;
-	border-top: 1px solid var(--importers-hairline);
+	border-top: 1px solid var(--imports-hairline);
 }
 
-.importers__map-row:first-child {
+.imports__map-row:first-child {
 	border-top: 0;
-	border-radius: var(--importers-inner-radius) var(--importers-inner-radius) 0 0;
+	border-radius: var(--imports-inner-radius) var(--imports-inner-radius) 0 0;
 }
 
-.importers__map-row:last-child {
-	border-radius: 0 0 var(--importers-inner-radius) var(--importers-inner-radius);
+.imports__map-row:last-child {
+	border-radius: 0 0 var(--imports-inner-radius) var(--imports-inner-radius);
 }
 
-.importers__map-row.is-invalid {
+.imports__map-row.is-invalid {
 	background: #fdf6f6;
 }
 
 /* Down to the middle of the select beside it. */
-.importers__map-about {
+.imports__map-about {
 	padding-top: 8px;
 }
 
-.importers__map-title {
+.imports__map-title {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 4px 8px;
 }
 
-.importers__map-label {
-	color: var(--importers-text);
+.imports__map-label {
+	color: var(--imports-text);
 	font-size: 13px;
 	font-weight: 600;
 	line-height: 1.4;
 }
 
-.importers__map-holds,
-.importers__map-value {
+.imports__map-holds,
+.imports__map-value {
 	margin: 2px 0 0;
-	color: var(--importers-text-muted);
+	color: var(--imports-text-muted);
 	font-size: 12px;
 	line-height: 1.5;
 	overflow-wrap: anywhere;
 }
 
-.importers__map-value {
+.imports__map-value {
 	margin-top: 6px;
 }
 
-.importers .importers__map-control select {
+.imports .imports__map-control select {
 	width: 100%;
 	max-width: none;
 	min-height: 36px;
 	padding-block: 0;
 	padding-inline: 10px 30px;
-	border-color: var(--importers-control-border);
-	border-radius: var(--importers-control-radius);
-	color: var(--importers-text);
+	border-color: var(--imports-control-border);
+	border-radius: var(--imports-control-radius);
+	color: var(--imports-text);
 	font-size: 13px;
 }
 
-.importers .importers__map-control select:focus {
-	border-color: var(--importers-accent);
-	box-shadow: 0 0 0 1px var(--importers-accent);
+.imports .imports__map-control select:focus {
+	border-color: var(--imports-accent);
+	box-shadow: 0 0 0 1px var(--imports-accent);
 	outline: none;
 }
 
-.importers .importers__map-control select[aria-invalid="true"] {
+.imports .imports__map-control select[aria-invalid="true"] {
 	border-color: #d63638;
 }
 
@@ -834,18 +834,18 @@
 	display: none;
 }
 
-.importers__alert {
+.imports__alert {
 	display: flex;
 	align-items: flex-start;
 	gap: 10px;
 	padding: 12px 14px;
 	border: 1px solid #f2c9cb;
-	border-radius: var(--importers-inner-radius);
+	border-radius: var(--imports-inner-radius);
 	background: #fcf0f1;
-	color: var(--importers-text);
+	color: var(--imports-text);
 }
 
-.importers__alert .sugarcommerce-icon {
+.imports__alert .sugarcommerce-icon {
 	flex: 0 0 auto;
 	width: 20px;
 	height: 20px;
@@ -854,7 +854,7 @@
 	line-height: 1;
 }
 
-.importers__alert p {
+.imports__alert p {
 	margin: 0;
 	font-size: 13px;
 	line-height: 1.5;
@@ -864,30 +864,30 @@
    Running, and how it went
    ========================================================================== */
 
-.importers__bar {
+.imports__bar {
 	height: 8px;
 	overflow: hidden;
 	border-radius: 999px;
 	background: #ebebed;
 }
 
-.importers__bar-fill {
+.imports__bar-fill {
 	display: block;
 	width: 0;
 	height: 100%;
 	border-radius: inherit;
-	background: var(--importers-accent);
+	background: var(--imports-accent);
 	transition: width 0.3s ease;
 }
 
-.importers__progress-count {
+.imports__progress-count {
 	margin: 8px 0 0;
-	color: var(--importers-text-muted);
+	color: var(--imports-text-muted);
 	font-size: 13px;
 	font-variant-numeric: tabular-nums;
 }
 
-.importers__mark {
+.imports__mark {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -897,120 +897,120 @@
 	border-radius: 50%;
 }
 
-.importers__mark .sugarcommerce-icon {
+.imports__mark .sugarcommerce-icon {
 	width: 24px;
 	height: 24px;
 	font-size: 24px;
 	line-height: 1;
 }
 
-.importers__mark--success {
-	background: var(--importers-success-soft);
-	color: var(--importers-success);
+.imports__mark--success {
+	background: var(--imports-success-soft);
+	color: var(--imports-success);
 }
 
-.importers__mark--warning {
-	background: var(--importers-warning-soft);
-	color: var(--importers-warning);
+.imports__mark--warning {
+	background: var(--imports-warning-soft);
+	color: var(--imports-warning);
 }
 
-.importers__report .importers__card-title {
+.imports__report .imports__card-title {
 	font-size: 16px;
 }
 
-.importers__stats {
+.imports__stats {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
 	gap: 12px;
 	margin: 0;
 }
 
-.importers__stat {
+.imports__stat {
 	padding: 12px 14px;
-	border: 1px solid var(--importers-card-border);
-	border-radius: var(--importers-inner-radius);
+	border: 1px solid var(--imports-card-border);
+	border-radius: var(--imports-inner-radius);
 }
 
-.importers__stat dt {
-	color: var(--importers-text-muted);
+.imports__stat dt {
+	color: var(--imports-text-muted);
 	font-size: 12px;
 	line-height: 1.4;
 }
 
-.importers__stat dd {
+.imports__stat dd {
 	margin: 4px 0 0;
-	color: var(--importers-text);
+	color: var(--imports-text);
 	font-size: 22px;
 	font-weight: 600;
 	line-height: 1.2;
 	font-variant-numeric: tabular-nums;
 }
 
-.importers__stat--good dd {
-	color: var(--importers-success);
+.imports__stat--good dd {
+	color: var(--imports-success);
 }
 
-.importers__stat--bad dd {
-	color: var(--importers-danger);
+.imports__stat--bad dd {
+	color: var(--imports-danger);
 }
 
-.importers__problems {
+.imports__problems {
 	margin-top: 20px;
 }
 
-.importers .importers__problems-title {
+.imports .imports__problems-title {
 	margin: 0 0 8px;
-	color: var(--importers-text);
+	color: var(--imports-text);
 	font-size: 13px;
 	font-weight: 600;
 }
 
 /* Scrolls by itself rather than pushing the page a hundred screens long. */
-.importers__problem-list {
+.imports__problem-list {
 	max-height: 20em;
 	margin: 0;
 	padding: 0;
 	overflow-y: auto;
-	border: 1px solid var(--importers-card-border);
-	border-radius: var(--importers-inner-radius);
+	border: 1px solid var(--imports-card-border);
+	border-radius: var(--imports-inner-radius);
 	list-style: none;
 }
 
-.importers__problem-list li {
+.imports__problem-list li {
 	display: flex;
 	align-items: baseline;
 	gap: 12px;
 	margin: 0;
 	padding: 10px 14px;
-	border-top: 1px solid var(--importers-hairline);
+	border-top: 1px solid var(--imports-hairline);
 	font-size: 13px;
 	line-height: 1.5;
 }
 
-.importers__problem-list li:first-child {
+.imports__problem-list li:first-child {
 	border-top: 0;
 }
 
-.importers__problem-row {
+.imports__problem-row {
 	flex: 0 0 auto;
 	padding: 1px 8px;
 	border-radius: 999px;
-	background: var(--importers-danger-soft);
-	color: var(--importers-danger);
+	background: var(--imports-danger-soft);
+	color: var(--imports-danger);
 	font-size: 12px;
 	font-weight: 600;
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
 }
 
-.importers__problem-reason {
+.imports__problem-reason {
 	min-width: 0;
 	overflow-wrap: anywhere;
 }
 
-.importers__problems-more {
+.imports__problems-more {
 	margin: 8px 0 0;
-	color: var(--importers-text-muted);
+	color: var(--imports-text-muted);
 	font-size: 12px;
 }
 
@@ -1020,11 +1020,11 @@
 
 @media screen and (max-width: 782px) {
 
-	.importers__card {
+	.imports__card {
 		padding: 18px 16px;
 	}
 
-	.importers .button {
+	.imports .button {
 		min-height: 40px;
 		font-size: 14px;
 	}
@@ -1034,7 +1034,7 @@
 
 	/* The names go, still read out from the list, and the count says
 	   where you are. */
-	.importers__step-label {
+	.imports__step-label {
 		position: absolute;
 		width: 1px;
 		height: 1px;
@@ -1043,34 +1043,34 @@
 		white-space: nowrap;
 	}
 
-	.importers__steps {
+	.imports__steps {
 		gap: 4px;
 	}
 
-	.importers__head-icon {
+	.imports__head-icon {
 		width: 36px;
 		height: 36px;
 	}
 
-	.importers__drop-label {
+	.imports__drop-label {
 		padding: 22px 16px 18px;
 	}
 
-	.importers__actions .button {
+	.imports__actions .button {
 		flex: 1 1 auto;
 	}
 
-	.importers__actions .button-primary {
+	.imports__actions .button-primary {
 		flex: 1 1 100%;
 	}
 
-	.importers__sample {
+	.imports__sample {
 		width: 100%;
 	}
 
 	/* Each column a block: name and badge on one line, what it holds and
 	   its example under them. */
-	.importers__table thead {
+	.imports__table thead {
 		position: absolute;
 		width: 1px;
 		height: 1px;
@@ -1078,56 +1078,56 @@
 		clip-path: inset(50%);
 	}
 
-	.importers__table,
-	.importers__table tbody {
+	.imports__table,
+	.imports__table tbody {
 		display: block;
 	}
 
-	.importers__table tbody tr {
+	.imports__table tbody tr {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
 		gap: 4px 12px;
 		padding: 12px 14px;
-		border-top: 1px solid var(--importers-hairline);
+		border-top: 1px solid var(--imports-hairline);
 	}
 
-	.importers__table tbody tr:first-child {
+	.imports__table tbody tr:first-child {
 		border-top: 0;
 	}
 
-	.importers__table tbody th,
-	.importers__table tbody td {
+	.imports__table tbody th,
+	.imports__table tbody td {
 		display: block;
 		width: auto;
 		padding: 0;
 		border: 0;
 	}
 
-	.importers__table tbody th {
+	.imports__table tbody th {
 		grid-row: 1;
 		grid-column: 1;
 	}
 
-	.importers__table tbody .importers__needed {
+	.imports__table tbody .imports__needed {
 		grid-row: 1;
 		grid-column: 2;
 	}
 
-	.importers__table tbody td:not(.importers__needed) {
+	.imports__table tbody td:not(.imports__needed) {
 		grid-row: 2;
 		grid-column: 1 / -1;
 	}
 
-	.importers__map-row {
+	.imports__map-row {
 		grid-template-columns: minmax(0, 1fr);
 		padding: 12px 14px;
 	}
 
-	.importers__map-about {
+	.imports__map-about {
 		padding-top: 0;
 	}
 
-	.importers__problem-list li {
+	.imports__problem-list li {
 		flex-direction: column;
 		align-items: flex-start;
 		gap: 4px;
@@ -1136,9 +1136,9 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-	.importers *,
-	.importers *::before,
-	.importers *::after {
+	.imports *,
+	.imports *::before,
+	.imports *::after {
 		transition: none !important;
 	}
 }
@@ -1146,15 +1146,15 @@
 /* In forced colours the tints go, so whatever is a tint needs an edge. */
 @media (forced-colors: active) {
 
-	.importers__step-bar,
-	.importers__bar,
-	.importers__tab.is-current {
+	.imports__step-bar,
+	.imports__bar,
+	.imports__tab.is-current {
 		border: 1px solid CanvasText;
 	}
 
-	.importers__step.is-done .importers__step-bar,
-	.importers__step.is-current .importers__step-bar,
-	.importers__bar-fill {
+	.imports__step.is-done .imports__step-bar,
+	.imports__step.is-current .imports__step-bar,
+	.imports__bar-fill {
 		background: Highlight;
 	}
 }

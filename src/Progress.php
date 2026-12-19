@@ -2,7 +2,7 @@
 /**
  * Progress
  *
- * @package     SugarCommerce\Importers
+ * @package     SugarCommerce\Imports
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,9 +10,9 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers;
+namespace SugarCommerce\Imports;
 
-use SugarCommerce\Importers\Utils\Runtime;
+use SugarCommerce\Imports\Utils\Runtime;
 
 /**
  * What has happened so far in one import.

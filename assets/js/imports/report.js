@@ -229,7 +229,7 @@ export function outcome( state, commit ) {
 function mark( view, name ) {
 	const element = view.region( 'mark' );
 
-	element.className = 'importers__mark importers__mark--' + name;
+	element.className = 'imports__mark imports__mark--' + name;
 	element.replaceChildren( icon( name, view.box.ownerDocument ) );
 	element.hidden = false;
 }
@@ -241,12 +241,12 @@ function mark( view, name ) {
  * @param {Array[]} figures Label, number and tone of each.
  */
 function stats( view, figures ) {
-	const list = make( 'dl', 'importers__stats' );
+	const list = make( 'dl', 'imports__stats' );
 
 	figures.forEach( ( [ label, number, tone ] ) => {
 		const item = make(
 			'div',
-			'importers__stat' + ( tone ? ' importers__stat--' + tone : '' )
+			'imports__stat' + ( tone ? ' imports__stat--' + tone : '' )
 		);
 
 		item.append(
@@ -275,8 +275,8 @@ export function problems( view, state ) {
 		return;
 	}
 
-	const wrapper = make( 'div', 'importers__problems' );
-	const items = make( 'ul', 'importers__problem-list' );
+	const wrapper = make( 'div', 'imports__problems' );
+	const items = make( 'ul', 'imports__problem-list' );
 
 	rows.sort( ( a, b ) => a - b ).forEach( ( row ) => {
 		const item = make( 'li' );
@@ -284,11 +284,11 @@ export function problems( view, state ) {
 		item.append(
 			make(
 				'span',
-				'importers__problem-row',
+				'imports__problem-row',
 				/* translators: %s: a row number in the file. */
 				sprintf( __( 'Row %s', 'sugarcommerce' ), count( row ) )
 			),
-			make( 'span', 'importers__problem-reason', state.errors[ row ] )
+			make( 'span', 'imports__problem-reason', state.errors[ row ] )
 		);
 		items.appendChild( item );
 	} );
@@ -296,7 +296,7 @@ export function problems( view, state ) {
 	wrapper.append(
 		make(
 			'h4',
-			'importers__problems-title',
+			'imports__problems-title',
 			__( 'Rows With Problems', 'sugarcommerce' )
 		),
 		items
@@ -306,7 +306,7 @@ export function problems( view, state ) {
 		wrapper.appendChild(
 			make(
 				'p',
-				'importers__problems-more',
+				'imports__problems-more',
 				sprintf(
 					/* translators: %s: how many more rows had problems. */
 					_n(

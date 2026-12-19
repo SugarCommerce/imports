@@ -2,15 +2,15 @@
 /**
  * Row pipeline tests.
  *
- * @package SugarCommerce\Importers
+ * @package SugarCommerce\Imports
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers\Tests;
+namespace SugarCommerce\Imports\Tests;
 
-use SugarCommerce\Importers\Row\Pipeline;
-use SugarCommerce\Importers\Row\Resolve;
+use SugarCommerce\Imports\Row\Pipeline;
+use SugarCommerce\Imports\Row\Resolve;
 use PHPUnit\Framework\TestCase;
 use WP_Error;
 use WP_Post;

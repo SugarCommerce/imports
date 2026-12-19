@@ -13,8 +13,8 @@ import {
 	percent,
 	problems,
 	stopped,
-} from '../../assets/js/importers/report';
-import { createView } from '../../assets/js/importers/view';
+} from '../../assets/js/imports/report';
+import { createView } from '../../assets/js/imports/view';
 import { loadScreen, said } from './support/screen';
 
 let box;
@@ -31,13 +31,13 @@ beforeEach( () => {
  * @return {Array<string[]>} Each figure's label, value and classes.
  */
 const figures = () =>
-	[
-		...box.querySelectorAll( '[data-region="summary"] .importers__stat' ),
-	].map( ( stat ) => [
-		stat.querySelector( 'dt' ).textContent,
-		stat.querySelector( 'dd' ).textContent,
-		stat.className,
-	] );
+	[ ...box.querySelectorAll( '[data-region="summary"] .imports__stat' ) ].map(
+		( stat ) => [
+			stat.querySelector( 'dt' ).textContent,
+			stat.querySelector( 'dd' ).textContent,
+			stat.className,
+		]
+	);
 
 /**
  * Which of the report's buttons are on show.
@@ -220,17 +220,17 @@ describe( 'the rows with problems', () => {
 		} );
 
 		const list = box.querySelector(
-			'[data-region="errors"] .importers__problems'
+			'[data-region="errors"] .imports__problems'
 		);
 
 		expect(
-			list.querySelector( 'h4.importers__problems-title' ).textContent
+			list.querySelector( 'h4.imports__problems-title' ).textContent
 		).toBe( 'Rows With Problems' );
 		expect(
-			[ ...list.querySelectorAll( 'ul.importers__problem-list li' ) ].map(
+			[ ...list.querySelectorAll( 'ul.imports__problem-list li' ) ].map(
 				( item ) => [
-					item.querySelector( '.importers__problem-row' ).textContent,
-					item.querySelector( '.importers__problem-reason' )
+					item.querySelector( '.imports__problem-row' ).textContent,
+					item.querySelector( '.imports__problem-reason' )
 						.textContent,
 				]
 			)
@@ -240,18 +240,18 @@ describe( 'the rows with problems', () => {
 			[ 'Row 33', '<b>bold</b>' ],
 		] );
 		expect( list.querySelector( 'b' ) ).toBeNull();
-		expect( list.querySelector( '.importers__problems-more' ) ).toBeNull();
+		expect( list.querySelector( '.imports__problems-more' ) ).toBeNull();
 	} );
 
 	test( 'how many more were left out', () => {
 		problems( view, { errors: { 1: 'x' }, truncated: 40 } );
 		expect(
-			box.querySelector( '.importers__problems-more' ).textContent
+			box.querySelector( '.imports__problems-more' ).textContent
 		).toBe( 'And 40 more rows with problems, not listed here.' );
 
 		problems( view, { errors: { 1: 'x' }, truncated: 1 } );
 		expect(
-			box.querySelector( '.importers__problems-more' ).textContent
+			box.querySelector( '.imports__problems-more' ).textContent
 		).toBe( 'And 1 more row with a problem, not listed here.' );
 	} );
 
@@ -274,17 +274,15 @@ describe( 'finishing', () => {
 		const mark = box.querySelector( '[data-region="mark"]' );
 
 		expect( mark.hidden ).toBe( false );
-		expect( mark.className ).toBe(
-			'importers__mark importers__mark--success'
-		);
+		expect( mark.className ).toBe( 'imports__mark imports__mark--success' );
 		expect( mark.querySelector( 'svg' ) ).not.toBeNull();
 		expect( box.querySelector( '[data-region="progress"]' ).hidden ).toBe(
 			true
 		);
 		expect( said( box, 'title' ) ).toBe( 'Your File Looks Good' );
 		expect( figures() ).toEqual( [
-			[ 'Ready to Import', '4', 'importers__stat importers__stat--good' ],
-			[ 'With Problems', '0', 'importers__stat' ],
+			[ 'Ready to Import', '4', 'imports__stat imports__stat--good' ],
+			[ 'With Problems', '0', 'imports__stat' ],
 		] );
 		expect( reportButtons() ).toEqual( {
 			shown: true,
@@ -318,7 +316,7 @@ describe( 'finishing', () => {
 		expect( again.className ).toBe( 'button' );
 		expect( again.textContent ).toBe( 'Choose a Different File' );
 		expect( box.querySelector( '[data-region="mark"]' ).className ).toBe(
-			'importers__mark importers__mark--warning'
+			'imports__mark imports__mark--warning'
 		);
 		expect( said( box, 'errors' ) ).toContain( 'Row 2' );
 	} );
@@ -347,10 +345,10 @@ describe( 'finishing', () => {
 		const again = view.button( 'restart', view.region( 'report-actions' ) );
 
 		expect( figures() ).toEqual( [
-			[ 'Created', '2', 'importers__stat' ],
-			[ 'Updated', '1', 'importers__stat' ],
-			[ 'Skipped', '0', 'importers__stat' ],
-			[ 'Failed', '1', 'importers__stat importers__stat--bad' ],
+			[ 'Created', '2', 'imports__stat' ],
+			[ 'Updated', '1', 'imports__stat' ],
+			[ 'Skipped', '0', 'imports__stat' ],
+			[ 'Failed', '1', 'imports__stat imports__stat--bad' ],
 		] );
 		expect( reportButtons() ).toEqual( {
 			shown: true,
@@ -401,7 +399,7 @@ describe( 'stopping part way', () => {
 			true
 		);
 		expect( box.querySelector( '[data-region="mark"]' ).className ).toBe(
-			'importers__mark importers__mark--warning'
+			'imports__mark imports__mark--warning'
 		);
 		expect( said( box, 'title' ) ).toBe( 'The Import Stopped' );
 		expect( said( box, 'lede' ) ).toBe(

@@ -2,7 +2,7 @@
 /**
  * Controller
  *
- * @package     SugarCommerce\Importers
+ * @package     SugarCommerce\Imports
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,14 +10,14 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers\Rest;
+namespace SugarCommerce\Imports\Rest;
 
-use SugarCommerce\Importers\Importer;
-use SugarCommerce\Importers\Importers;
-use SugarCommerce\Importers\Operation;
-use SugarCommerce\Importers\Traits\Rest\Controller\Batches;
-use SugarCommerce\Importers\Traits\Rest\Controller\Files;
-use SugarCommerce\Importers\Utils\Runtime;
+use SugarCommerce\Imports\Importer;
+use SugarCommerce\Imports\Importers;
+use SugarCommerce\Imports\Operation;
+use SugarCommerce\Imports\Traits\Rest\Controller\Batches;
+use SugarCommerce\Imports\Traits\Rest\Controller\Files;
+use SugarCommerce\Imports\Utils\Runtime;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Server;

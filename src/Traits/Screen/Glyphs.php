@@ -2,12 +2,12 @@
 /**
  * Glyphs
  *
- * @package SugarCommerce\Importers
+ * @package SugarCommerce\Imports
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers\Traits\Screen;
+namespace SugarCommerce\Imports\Traits\Screen;
 
 use SugarCommerce\Plugin\Build;
 
@@ -28,7 +28,7 @@ trait Glyphs {
 	 * @since 1.0.0
 	 */
 	private function icons(): void {
-		echo '<template class="importers__icons">';
+		echo '<template class="imports__icons">';
 
 		foreach ( [ 'success', 'warning' ] as $name ) {
 			printf( '<span data-icon="%s">%s</span>', esc_attr( $name ), self::ui_icon( $name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup from ui_icon(), escaped there.

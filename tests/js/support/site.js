@@ -9,7 +9,7 @@
 
 import { vi } from 'vitest';
 
-export const REST = 'https://example.test/wp-json/sugarcommerce-importers/v1/';
+export const REST = 'https://example.test/wp-json/sugarcommerce-imports/v1/';
 
 /**
  * A refusal, as apiFetch rejects with WordPress's answer.

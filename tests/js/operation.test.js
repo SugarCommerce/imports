@@ -6,7 +6,7 @@
 
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
-import { setupOperation } from '../../assets/js/importers/operation';
+import { setupOperation } from '../../assets/js/imports/operation';
 import {
 	FakeTransfer,
 	controlFiles,
@@ -297,7 +297,7 @@ describe( 'uploading', () => {
 		start( {
 			...importing(),
 			'POST upload': () =>
-				refuse( 'importers_type', 'Only CSV files can be imported.' ),
+				refuse( 'imports_type', 'Only CSV files can be imported.' ),
 		} );
 
 		await upload();
@@ -424,7 +424,7 @@ describe( 'checking', () => {
 		expect( said( box, 'title' ) ).toBe( 'Some Rows Need Attention' );
 		expect( said( box, 'count' ) ).toBe( 'Checked 7 of 7 rows' );
 		expect(
-			[ ...box.querySelectorAll( '.importers__problem-list li' ) ].map(
+			[ ...box.querySelectorAll( '.imports__problem-list li' ) ].map(
 				( item ) =>
 					[ ...item.children ].map( ( part ) => part.textContent )
 			)
@@ -519,7 +519,7 @@ describe( 'importing', () => {
 			'POST run': ( request ) =>
 				request.body.commit && ++batches === 3
 					? refuse(
-							'importers_gone',
+							'imports_gone',
 							'The file has gone. Upload it again.',
 							410
 						)

@@ -13,8 +13,8 @@ import {
 	match,
 	matchedSummary,
 	unmatched,
-} from '../../assets/js/importers/mapping';
-import { createView } from '../../assets/js/importers/view';
+} from '../../assets/js/imports/mapping';
+import { createView } from '../../assets/js/imports/view';
 import { loadScreen, said } from './support/screen';
 
 const FILE = {
@@ -179,7 +179,7 @@ describe( 'the matching rows', () => {
 	test( 'a select per column, the file’s headers in it, the obvious one chosen', () => {
 		drawMapping( view, FILE, PREVIEW );
 
-		const rows = box.querySelectorAll( '.importers__map-row' );
+		const rows = box.querySelectorAll( '.imports__map-row' );
 
 		expect( rows ).toHaveLength( 5 );
 
@@ -213,20 +213,20 @@ describe( 'the matching rows', () => {
 		const first = rows[ 0 ];
 
 		expect(
-			first.querySelector( 'label.importers__map-label' ).htmlFor
+			first.querySelector( 'label.imports__map-label' ).htmlFor
 		).toBe( sku.id );
 		expect(
-			first.querySelector( '.importers__map-title' ).textContent
+			first.querySelector( '.imports__map-title' ).textContent
 		).toContain( 'Required' );
-		expect( first.querySelector( '.importers__map-holds' ).id ).toBe(
+		expect( first.querySelector( '.imports__map-holds' ).id ).toBe(
 			'map-myplugin-products-sku-holds'
 		);
-		expect(
-			first.querySelector( '.importers__map-holds' ).textContent
-		).toBe( 'Text' );
+		expect( first.querySelector( '.imports__map-holds' ).textContent ).toBe(
+			'Text'
+		);
 		expect(
 			[ ...first.children ].map( ( child ) => child.className )
-		).toEqual( [ 'importers__map-about', 'importers__map-control' ] );
+		).toEqual( [ 'imports__map-about', 'imports__map-control' ] );
 
 		expect( said( box, 'matched' ) ).toBe(
 			'We matched 2 of 5 columns for you. Choose the rest from your file.'
@@ -262,7 +262,7 @@ describe( 'the matching rows', () => {
 	test( 'no preview, nothing under the selects', () => {
 		drawMapping( view, FILE, null );
 
-		box.querySelectorAll( '.importers__map-value' ).forEach( ( value ) => {
+		box.querySelectorAll( '.imports__map-value' ).forEach( ( value ) => {
 			expect( value.hidden ).toBe( true );
 		} );
 	} );
@@ -290,9 +290,7 @@ describe( 'the matching rows', () => {
 		expect( said( box, 'matched' ) ).toBe(
 			'None of your file’s column names matched, so choose a column from your file for each one below.'
 		);
-		expect( box.querySelectorAll( '.importers__map-row' ) ).toHaveLength(
-			5
-		);
+		expect( box.querySelectorAll( '.imports__map-row' ) ).toHaveLength( 5 );
 	} );
 
 	test( 'a file with the same column twice has the first chosen', () => {
@@ -346,11 +344,11 @@ describe( 'a required column left empty', () => {
 		] );
 		expect( select( 'sku' ).getAttribute( 'aria-invalid' ) ).toBe( 'true' );
 		expect(
-			select( 'sku' ).closest( '.importers__map-row' ).classList
+			select( 'sku' ).closest( '.imports__map-row' ).classList
 		).toContain( 'is-invalid' );
 		expect( select( 'tags' ).hasAttribute( 'aria-invalid' ) ).toBe( false );
 		expect(
-			select( 'tags' ).closest( '.importers__map-row' ).classList
+			select( 'tags' ).closest( '.imports__map-row' ).classList
 		).not.toContain( 'is-invalid' );
 
 		select( 'price' ).value = 'Cost';
@@ -362,7 +360,7 @@ describe( 'a required column left empty', () => {
 			false
 		);
 		expect(
-			select( 'price' ).closest( '.importers__map-row' ).classList
+			select( 'price' ).closest( '.imports__map-row' ).classList
 		).not.toContain( 'is-invalid' );
 	} );
 
@@ -383,7 +381,7 @@ describe( 'a required column left empty', () => {
 
 		expect( select( 'sku' ).hasAttribute( 'aria-invalid' ) ).toBe( false );
 		expect(
-			select( 'sku' ).closest( '.importers__map-row' ).classList
+			select( 'sku' ).closest( '.imports__map-row' ).classList
 		).not.toContain( 'is-invalid' );
 		expect( quiet ).not.toHaveBeenCalled();
 		expect( said( box, 'alert' ) ).not.toBe( '' );

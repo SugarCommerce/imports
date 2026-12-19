@@ -2,7 +2,7 @@
 /**
  * Importers
  *
- * @package     SugarCommerce\Importers
+ * @package     SugarCommerce\Imports
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,11 +10,11 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers;
+namespace SugarCommerce\Imports;
 
-use SugarCommerce\Importers\Csv\Upload;
-use SugarCommerce\Importers\Rest\Controller;
-use SugarCommerce\Importers\Utils\Runtime;
+use SugarCommerce\Imports\Csv\Upload;
+use SugarCommerce\Imports\Rest\Controller;
+use SugarCommerce\Imports\Utils\Runtime;
 
 /**
  * The registered import screens, and the hooks they share.

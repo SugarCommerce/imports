@@ -2,7 +2,7 @@
 /**
  * Importer
  *
- * @package     SugarCommerce\Importers
+ * @package     SugarCommerce\Imports
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,9 +10,9 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers;
+namespace SugarCommerce\Imports;
 
-use SugarCommerce\Importers\Utils\Runtime;
+use SugarCommerce\Imports\Utils\Runtime;
 use SugarCommerce\Plugin\Assets;
 use SugarCommerce\StatusBadge\StatusBadge;
 use SugarCommerce\Text\Text;
@@ -328,13 +328,13 @@ final class Importer {
 		// first one is drawn, which is after the head has been printed.
 		( new StatusBadge() )->enqueue();
 
-		Assets::enqueue_style( Runtime::handle(), __FILE__, 'css/importers.css', [ StatusBadge::handle() ] );
+		Assets::enqueue_style( Runtime::handle(), __FILE__, 'css/imports.css', [ StatusBadge::handle() ] );
 
 		// Built from assets/js into assets/build, in the footer. Its manifest
 		// names what it imports -- wp-api-fetch, which renews a nonce that
 		// ran out while the screen was open, wp-dom-ready and wp-i18n -- and
 		// the helper puts its words ("Imported 40 of 120 rows") in the
 		// library's text domain, like the screen around them.
-		Assets::enqueue_built_script( Runtime::handle(), __FILE__, 'importers' );
+		Assets::enqueue_built_script( Runtime::handle(), __FILE__, 'imports' );
 	}
 }

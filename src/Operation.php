@@ -2,7 +2,7 @@
 /**
  * Operation
  *
- * @package     SugarCommerce\Importers
+ * @package     SugarCommerce\Imports
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,10 +10,10 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Importers;
+namespace SugarCommerce\Imports;
 
-use SugarCommerce\Importers\Csv\Sample;
-use SugarCommerce\Importers\Row\Pipeline;
+use SugarCommerce\Imports\Csv\Sample;
+use SugarCommerce\Imports\Row\Pipeline;
 use SugarCommerce\Text\Text;
 use WP_Error;
 
