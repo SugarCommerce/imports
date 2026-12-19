@@ -15,7 +15,7 @@ namespace SugarCommerce\Imports\Csv;
 use SugarCommerce\Imports\Utils\Runtime;
 use SugarCommerce\Storage\Folders\Folder;
 use SugarCommerce\Storage\Folders\Folders;
-use SugarCommerce\Text\CsvReader;
+use SugarCommerce\Csv\CsvReader;
 use WP_Error;
 
 /**

@@ -77,7 +77,7 @@ function ri_reset_globals(): void {
 	}
 
 	if ( class_exists( 'SugarCommerce\\Imports\\Csv\\Reader' ) ) {
-		SugarCommerce\Text\CsvReader::forget();
+		SugarCommerce\Csv\CsvReader::forget();
 	}
 }
 

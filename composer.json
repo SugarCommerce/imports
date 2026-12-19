@@ -12,11 +12,12 @@
   ],
   "require": {
     "php": ">=8.3",
+    "sugarcommerce/csv": "dev-main",
     "sugarcommerce/jobs": "dev-main",
     "sugarcommerce/plugin": "dev-main",
+    "sugarcommerce/sanitize": "dev-main",
     "sugarcommerce/status-badge": "dev-main",
     "sugarcommerce/storage": "dev-main",
-    "sugarcommerce/support": "dev-main",
     "sugarcommerce/text": "dev-main"
   },
   "require-dev": {
@@ -113,6 +114,27 @@
     {
       "type": "path",
       "url": "../media",
+      "options": {
+        "symlink": false
+      }
+    },
+    {
+      "type": "path",
+      "url": "../csv",
+      "options": {
+        "symlink": false
+      }
+    },
+    {
+      "type": "path",
+      "url": "../display",
+      "options": {
+        "symlink": false
+      }
+    },
+    {
+      "type": "path",
+      "url": "../sanitize",
       "options": {
         "symlink": false
       }

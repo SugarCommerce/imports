@@ -182,7 +182,7 @@ accepted as given when they are not.
 
 The screen offers a sample file built from the fields — a byte-order mark so
 Excel reads it as UTF-8, a header row and one row that passes every check —
-with each cell made safe to open in a spreadsheet by `sugarcommerce/text`'s
+with each cell made safe to open in a spreadsheet by `sugarcommerce/csv`'s
 `Csv::cell()`.
 
 ## Files
@@ -324,7 +324,7 @@ the family is never taken for an unprefixed copy.
 * A forged column match: only the operation's own fields are read from a
   mapping, and the columns are looked up, never evaluated.
 * Spreadsheet formulas in the sample file: its cells go through
-  `SugarCommerce\Text\Csv`.
+  `SugarCommerce\Csv\Csv`.
 * Markup in a file: the screen's script writes what a file holds as text,
   never as HTML.
 
@@ -338,8 +338,8 @@ the family is never taken for an unprefixed copy.
   `src/Traits/Rest/Controller/` (files; batches).
 * `src/Csv/` (receiving the upload and the sample file), `src/Row/` (checking
   and resolving a row, and the pipeline through them). The file is read a
-  batch at a time by `sugarcommerce/text`'s `CsvReader`, and each cell cast
-  by `sugarcommerce/support`'s `Cast::to()`;
+  batch at a time by `sugarcommerce/csv`'s `CsvReader`, and each cell cast
+  by `sugarcommerce/sanitize`'s `Cast::to()`;
   `src/Utils/Runtime.php` (names).
 * `src/` is PHP only. The script's sources are in `assets/js/`, built to
   `assets/build/`; the styles are in `assets/css/`.
@@ -348,7 +348,7 @@ the family is never taken for an unprefixed copy.
 
 * PHP 8.3 or later
 * WordPress 7.2 or later
-* `sugarcommerce/text` (reading the file), `sugarcommerce/support` (casting a cell), `sugarcommerce/jobs`, `sugarcommerce/status-badge` and `sugarcommerce/plugin`
+* `sugarcommerce/csv` (reading the file), `sugarcommerce/sanitize` (casting a cell), `sugarcommerce/text`, `sugarcommerce/jobs`, `sugarcommerce/status-badge` and `sugarcommerce/plugin`
 
 ## License
 

@@ -12,7 +12,7 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Imports\Csv;
 
-use SugarCommerce\Text\Csv;
+use SugarCommerce\Csv\Csv;
 use SugarCommerce\Text\Text;
 
 /**

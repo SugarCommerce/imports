@@ -15,7 +15,7 @@ use SugarCommerce\Imports\Importers;
 use SugarCommerce\Imports\Rest\Controller;
 use SugarCommerce\Imports\Utils\Runtime;
 use SugarCommerce\Storage\Folders\Folders;
-use SugarCommerce\Text\CsvReader;
+use SugarCommerce\Csv\CsvReader;
 use WP_REST_Request;
 
 /**

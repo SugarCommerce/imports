@@ -9,7 +9,7 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Imports\Traits\Rest\Controller;
 
-use SugarCommerce\Text\CsvReader;
+use SugarCommerce\Csv\CsvReader;
 use SugarCommerce\Imports\Csv\Upload;
 use SugarCommerce\Imports\Operation;
 use SugarCommerce\Imports\Progress;
